@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Belajar Pancasila XI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: teman belajar yang santai tapi rapi, kayak catatan kakak kelas yang enak dibaca
+   IDEA: buku saku merah-putih yang bisa diklik: tiap materi jadi alur langkah
+   PICTURE: garis waktu, piramida sila, pilar demokrasi, kalkulator Pasal 37, bagan lembaga
+   COLOUR: merah #c8102e dominan, putih, emas sebagai aksen; hijau/merah hanya untuk benar/salah
+   TYPE: Plus Jakarta Sans 800 judul, 500 isi. LAYOUT: header pil, halaman Beranda / Bab 1 / Bab 2 / Latihan */
+:root{color-scheme:light dark;
+  --bg:light-dark(#fbf7f3,#140c0d);--sf:light-dark(#fff,#1f1415);--sf2:light-dark(#fbf5f1,#261a1b);
+  --ink:light-dark(#2a1517,#f6ecea);--mu:light-dark(#7c6567,#b8a2a3);--ln:light-dark(#efe4df,#382527);--ln2:light-dark(#f6efeb,#2c1e1f);
+  --red:#c8102e;--red2:light-dark(#9e0b23,#ff6b7d);--rbg:light-dark(#fdedef,#3a1519);--rln:light-dark(#f7cdd3,#5c2229);
+  --gold:light-dark(#a87a12,#e6b84a);--gbg:light-dark(#fbf3de,#32280f);
+  --ok:light-dark(#178a57,#4cc38a);--okbg:light-dark(#e6f6ee,#12301f);--bad:light-dark(#c62828,#ff7b7b);--badbg:light-dark(#fdecec,#3a1616);
+  --r:22px;--sh:0 1px 2px rgba(60,10,15,.05),0 6px 18px rgba(60,10,15,.06);--sh2:0 4px 8px rgba(60,10,15,.06),0 18px 40px rgba(60,10,15,.12);
+  --e:cubic-bezier(.22,.8,.24,1);--f:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{overflow-x:clip;scroll-padding-top:80px}
+body{font-family:var(--f);background:var(--bg);color:var(--ink);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:none;background:none}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 18px;width:100%}
+main{flex:1}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}
+
+/* intro */
+#intro{position:fixed;inset:0;background:var(--red);z-index:200;display:grid;place-items:center;transition:transform .9s var(--e),opacity .9s var(--e)}
+#intro.done{transform:translateY(-100%);opacity:.6;pointer-events:none}
+#intro .t{color:#fff;font-size:clamp(22px,5vw,32px);font-weight:800;letter-spacing:-.02em;text-align:center;opacity:0;animation:up .7s .1s var(--e) forwards}
+#intro .s{color:#ffd9de;font-size:14px;text-align:center;margin-top:4px;opacity:0;animation:up .7s .25s var(--e) forwards}
+#intro .bar{width:150px;height:4px;border-radius:9px;background:rgba(255,255,255,.2);margin:18px auto 0;overflow:hidden}
+#intro .bar i{display:block;height:100%;width:0;background:#fff;animation:barIn 1s .2s var(--e) forwards}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes barIn{to{width:100%}}
+
+/* header */
+header.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.top.sc{border-bottom-color:var(--ln)}
+.top-in{display:flex;align-items:center;gap:14px;height:66px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap}
+.logo{width:36px;height:36px;border-radius:11px;background:var(--red);display:grid;place-items:center;flex-shrink:0}
+.logo svg{width:20px;height:20px}
+nav.menu{display:flex;gap:2px;margin-left:auto;background:var(--sf);border:1px solid var(--ln);padding:4px;border-radius:999px;position:relative}
+nav.menu a{position:relative;z-index:1;padding:8px 15px;border-radius:999px;font-size:14px;font-weight:700;color:var(--mu);text-decoration:none;white-space:nowrap;transition:color .35s;min-height:38px;display:flex;align-items:center}
+nav.menu a.on{color:#fff}
+nav.menu .pill{position:absolute;z-index:0;top:4px;height:calc(100% - 8px);background:var(--red);border-radius:999px;transition:left .5s var(--e),width .5s var(--e)}
+.ibtn{width:42px;height:42px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);display:grid;place-items:center;transition:transform .25s var(--e)}
+.ibtn:active{transform:scale(.94)}.ibtn svg{width:19px;height:19px}
+.ibtn.on{background:var(--red);border-color:var(--red);color:#fff}
+@media(max-width:760px){.top-in{flex-wrap:wrap;height:auto;padding:10px 0;gap:10px}.brand .tx{font-size:14px}nav.menu{order:3;width:100%;margin-left:0}nav.menu a{flex:1;justify-content:center;padding:8px 6px;font-size:13.5px}.tools{margin-left:auto}}
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--red),var(--gold));z-index:60;width:100%;transform:scaleX(0);transform-origin:left}
+
+/* pages */
+.page{display:none;padding-bottom:30px}.page.on{display:block}
+.page.enter{animation:pin .55s var(--e) both}
+.page.leave{display:block;animation:pout .24s ease both}
+@keyframes pin{from{opacity:0;transform:translateX(var(--dx,24px))}to{opacity:1;transform:none}}
+@keyframes pout{to{opacity:0;transform:translateX(calc(var(--dx,24px)*-1))}}
+.page.enter .st{animation:stIn .7s var(--e) both;animation-delay:calc(var(--i,0)*70ms + 80ms)}
+@keyframes stIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.phead{padding:40px 0 22px}
+.pnum{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;background:var(--sf);border:1px solid var(--ln);padding:5px 12px;border-radius:999px;margin-bottom:12px}
+.pnum b{color:var(--red)}
+.phead h1{font-size:clamp(30px,5vw,50px);letter-spacing:-.04em;line-height:1.05;font-weight:800;text-wrap:balance}
+.phead p{color:var(--mu);margin-top:8px;max-width:640px}
+
+/* common */
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);box-shadow:var(--sh)}
+.lift{transition:transform .4s var(--e),box-shadow .4s var(--e)}.lift:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14.5px;border:1px solid var(--ln);background:var(--sf);text-decoration:none;transition:transform .25s var(--e),background .25s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.btn.big{padding:14px 24px;font-size:16px}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px;background:var(--rbg);color:var(--red2)}
+.badge.gold{background:var(--gbg);color:var(--gold)}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:var(--red);padding:6px 13px;border-radius:999px}
+.h4{font-size:15px;font-weight:800;margin:26px 0 10px;display:flex;align-items:center;gap:10px}
+.h4::after{content:"";flex:1;height:1px;background:var(--ln)}
+.lead2{color:var(--ink);opacity:.85;margin-bottom:16px;max-width:680px}
+.hint{font-size:13px;color:var(--mu)}
+.scroll{overflow-x:auto}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.g2,.g3{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--sf2);border:1px solid var(--ln);border-radius:16px;padding:14px 16px}
+.box h5{font-size:14.5px;font-weight:800;margin-bottom:4px}
+.box p,.box li{font-size:14.5px}
+.box ul{padding-left:18px}
+.box.red{background:var(--rbg);border-color:var(--rln)}
+.box.gold{background:var(--gbg);border-color:transparent}
+.tip{display:flex;gap:10px;margin-top:16px;padding:12px 14px;border-radius:14px;background:var(--gbg);font-size:14.5px}
+.tip b{color:var(--gold)}
+.tip .m{font-weight:800;color:var(--gold);flex-shrink:0}
+.detail{margin-top:12px;padding:14px 16px;border-radius:16px;background:var(--rbg);border:1px solid var(--rln);font-size:15px;animation:fl .45s var(--e)}
+.detail b{color:var(--red2)}
+@keyframes fl{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;background:var(--sf);border:1px solid var(--ln);font-size:14px;font-weight:600}
+.chip.on{background:var(--red);border-color:var(--red);color:#fff}
+.chip.ok{background:var(--okbg);border-color:transparent;color:var(--ok)}
+.chip.no{background:var(--badbg);border-color:transparent;color:var(--bad)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.flow .fn{padding:10px 14px;border-radius:14px;background:var(--sf);border:1px solid var(--ln);font-weight:700;font-size:14px}
+.flow .fn small{display:block;font-weight:500;color:var(--mu);font-size:12.5px}
+.flow .ar{color:var(--red);font-weight:800}
+table.tb{width:100%;border-collapse:collapse;font-size:14.5px}
+.tb th{text-align:left;font-size:12.5px;color:var(--mu);font-weight:700;padding:9px 12px;border-bottom:1px solid var(--ln)}
+.tb td{padding:10px 12px;border-bottom:1px solid var(--ln2);vertical-align:top}
+.tb td:first-child{font-weight:700}
+.seg{display:inline-flex;background:var(--sf);border:1px solid var(--ln);padding:3px;border-radius:999px;gap:2px;flex-wrap:wrap}
+.seg button{padding:8px 15px;font-size:14px;font-weight:700;border-radius:999px;color:var(--mu);min-height:38px;transition:background .3s,color .3s}
+.seg button.on{background:var(--red);color:#fff}
+@media(max-width:600px){table.tb{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--ln2)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mu);font-weight:600;font-size:12.5px}}
+
+/* beranda */
+.hero{padding:40px 0 30px}
+.hero-g{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.hero h1{font-size:clamp(36px,6.2vw,68px);line-height:1.03;letter-spacing:-.045em;font-weight:800;margin:16px 0 14px;text-wrap:balance}
+.hero h1 .hl{position:relative;z-index:0;white-space:nowrap}
+.hero h1 .hl::after{content:"";position:absolute;left:-4px;right:-4px;bottom:.08em;height:.3em;background:var(--rln);z-index:-1;border-radius:6px;transform:scaleX(0);transform-origin:left;animation:hl 1s 1.6s var(--e) forwards}
+@keyframes hl{to{transform:scaleX(1)}}
+.hero .lead{font-size:clamp(15.5px,1.8vw,17.5px);color:var(--mu);max-width:540px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.art{position:relative;height:420px}
+.blob{position:absolute;border-radius:50%}
+.b1{width:320px;height:320px;background:var(--rbg);right:6%;top:30px}
+.b2{width:170px;height:170px;background:var(--gbg);left:4%;bottom:6px}
+.fcard{position:absolute;background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:16px 18px;box-shadow:0 20px 50px rgba(60,10,15,.13);opacity:0;animation:cIn 1s var(--e) forwards,fly 6s ease-in-out infinite}
+.fc1{left:2%;top:6%;width:64%;--r:-3deg;animation-delay:1.3s,2.3s}
+.fc2{right:0;top:48%;width:48%;--r:4deg;animation-delay:1.45s,2.6s}
+.fc3{left:8%;bottom:0;width:44%;--r:-2deg;animation-delay:1.6s,2.9s}
+@keyframes cIn{from{opacity:0;transform:translateY(40px) rotate(var(--r)) scale(.92)}to{opacity:1;transform:rotate(var(--r))}}
+@keyframes fly{0%,100%{transform:rotate(var(--r)) translateY(0)}50%{transform:rotate(var(--r)) translateY(-10px)}}
+.fl{font-size:11px;font-weight:700;color:var(--mu);letter-spacing:.04em}
+.fbig{font-size:38px;font-weight:800;color:var(--red);letter-spacing:-.03em;line-height:1.1;margin-top:2px}
+.fbig.g{color:var(--gold)}
+.fs{font-size:12.5px;color:var(--mu)}
+.mini-sila{display:grid;gap:5px;margin-top:10px}
+.mini-sila i{display:flex;align-items:center;gap:8px;font-style:normal;font-size:12.5px;font-weight:600;height:24px;border-radius:7px;background:var(--rbg);color:var(--red2);padding:0 9px;width:0;overflow:hidden;white-space:nowrap;transition:width 1s var(--e)}
+.stk{position:absolute;right:2%;top:0;width:96px;height:96px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;text-align:center;font-weight:800;font-size:14px;line-height:1.15;box-shadow:0 10px 30px rgba(168,122,18,.35);opacity:0;animation:stkIn .8s 1.9s var(--e) forwards}
+@keyframes stkIn{from{opacity:0;transform:scale(.4) rotate(-30deg)}to{opacity:1;transform:scale(1) rotate(10deg)}}
+@media(max-width:900px){.hero-g{grid-template-columns:1fr}.art{height:360px;max-width:520px;width:100%;margin:0 auto}}
+@media(max-width:560px){.fc1{left:0;width:80%}.fc2{right:0;top:auto;bottom:4%;width:50%}.fc3{left:0;bottom:8%;width:46%}.fbig{font-size:28px}.stk{width:76px;height:76px;font-size:12px}}
+.marq{background:var(--red);color:#fff;overflow:hidden;padding:14px 0;transform:rotate(-1.2deg);margin:10px -10px 0}
+.marq-t{display:flex;gap:30px;width:max-content;animation:mq 42s linear infinite;font-weight:700;font-size:15px;white-space:nowrap}
+.marq-t b{color:#ffd76a}.marq-t span.h{opacity:.4}
+@keyframes mq{to{transform:translateX(-50%)}}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;margin-top:50px}
+.kpi{padding:22px 16px;text-align:center;border-right:1px solid var(--ln)}.kpi:last-child{border-right:none}
+.kpi .v{font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-.04em;line-height:1.15}
+.kpi .l{font-size:13px;font-weight:700;color:var(--mu)}
+.kpi .s{font-size:12.5px;color:var(--mu)}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:nth-child(2){border-right:none}.kpi:nth-child(-n+2){border-bottom:1px solid var(--ln)}}
+.sec{font-size:14px;font-weight:800;color:var(--mu);margin:46px 0 0;display:flex;align-items:center;gap:12px}
+.sec::after{content:"";flex:1;height:1px;background:var(--ln)}
+.toc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+@media(max-width:800px){.toc{grid-template-columns:1fr}}
+.toc a{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:6px;padding:22px;min-height:180px;text-decoration:none;justify-content:flex-end}
+.toc a .bn{position:absolute;right:12px;top:-16px;font-size:110px;font-weight:800;letter-spacing:-.06em;line-height:1;color:var(--ln2);transition:transform .6s var(--e)}
+.toc a:hover .bn{transform:translateY(8px) rotate(-4deg)}
+.toc a h3{position:relative;font-size:20px;font-weight:800}
+.toc a p{position:relative;font-size:14px;color:var(--mu)}
+.toc a .pb{position:relative;height:6px;border-radius:9px;background:var(--ln2);overflow:hidden;margin-top:6px}
+.toc a .pb i{display:block;height:100%;background:var(--red);border-radius:9px;transition:width .8s var(--e)}
+.toc a .go{position:relative;font-size:14px;font-weight:700;color:var(--red2)}
+.hafal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+@media(max-width:860px){.hafal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hf{padding:14px 16px}
+.hf .v{font-size:20px;font-weight:800;color:var(--red2);letter-spacing:-.02em;line-height:1.2}
+.hf .l{font-size:13.5px;color:var(--mu);margin-top:2px}
+.howto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+@media(max-width:800px){.howto{grid-template-columns:1fr}}
+.howto .card{padding:18px;display:flex;gap:14px}
+.howto .n{width:40px;height:40px;border-radius:12px;background:var(--red);color:#fff;font-weight:800;display:grid;place-items:center;flex-shrink:0}
+.howto h4{font-size:15.5px;font-weight:800}.howto p{font-size:14px;color:var(--mu)}
+
+/* tutor */
+.tutor{display:grid;grid-template-columns:250px minmax(0,1fr);overflow:hidden}
+.t-side{background:var(--sf2);border-right:1px solid var(--ln);padding:18px 12px}
+.ts-h{font-size:12.5px;font-weight:800;color:var(--mu);padding:0 8px 10px}
+.steps{display:grid;gap:3px;position:relative}
+.steps::before{content:"";position:absolute;left:23px;top:16px;bottom:16px;width:2px;background:var(--ln)}
+.sn{position:relative;display:flex;align-items:center;gap:11px;padding:8px;border-radius:12px;text-align:left;font-size:13.5px;font-weight:700;color:var(--mu);transition:background .3s,color .3s;min-height:44px}
+.sn:hover{background:var(--sf);color:var(--ink)}
+.sn .d{position:relative;z-index:1;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:var(--sf);border:2px solid var(--ln);flex-shrink:0;transition:all .4s var(--e)}
+.sn.done .d{background:var(--ok);border-color:var(--ok);color:#fff}
+.sn.cur{background:var(--sf);color:var(--ink);box-shadow:var(--sh)}
+.sn.cur .d{background:var(--red);border-color:var(--red);color:#fff;transform:scale(1.08)}
+.t-main{padding:24px 26px;display:flex;flex-direction:column}
+.tm-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.tm-k{font-size:12.5px;font-weight:800;color:var(--red2)}
+.tm-title{font-size:clamp(22px,2.8vw,30px);font-weight:800;letter-spacing:-.03em;line-height:1.15;text-wrap:balance}
+.tm-prog{height:5px;background:var(--ln2);border-radius:9px;overflow:hidden;margin:14px 0 20px}
+.tm-prog i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:9px;transition:width .6s var(--e)}
+.tm-body{flex:1;min-height:340px}
+.tm-body.sw{animation:sw .5s var(--e) both}
+@keyframes sw{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.tm-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:24px;padding-top:18px;border-top:1px solid var(--ln)}
+.tm-foot .count{font-size:13px;color:var(--mu);font-weight:600}
+@media(max-width:860px){.tutor{grid-template-columns:minmax(0,1fr)}.t-side{border-right:none;border-bottom:1px solid var(--ln);padding:10px}.ts-h{display:none}.steps{grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;scrollbar-width:none;gap:6px}.steps::-webkit-scrollbar{display:none}.steps::before{display:none}.sn{padding:6px 12px 6px 6px}.t-main{padding:18px}.tm-foot .btn{padding:10px 14px}}
+@media(max-width:420px){.tm-foot .count{display:none}}
+
+/* visual: timeline */
+.tl{display:flex;gap:0;overflow-x:auto;padding:6px 2px 8px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.tl-n{flex:0 0 auto;width:118px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;position:relative;scroll-snap-align:start;padding:4px 4px 8px;border-radius:14px}
+.tl-n::before{content:"";position:absolute;top:39px;left:0;right:0;height:3px;background:var(--ln)}
+.tl-n:first-child::before{left:50%}.tl-n:last-child::before{right:50%}
+.tl-d{font-size:12.5px;font-weight:800;color:var(--mu);height:22px}
+.tl-dot{position:relative;z-index:1;width:22px;height:22px;border-radius:50%;background:var(--sf);border:3px solid var(--rln);transition:all .35s var(--e)}
+.tl-t{font-size:13px;font-weight:700;line-height:1.3}
+.tl-n.on .tl-dot{background:var(--red);border-color:var(--red);transform:scale(1.25);box-shadow:0 0 0 6px var(--rbg)}
+.tl-n.on .tl-d{color:var(--red2)}
+.funnel{display:grid;gap:8px;justify-items:center}
+.funnel .fr{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:10px;border-radius:16px;background:var(--rbg);width:100%}
+.funnel .fr:nth-child(3){width:78%;background:color-mix(in srgb,var(--red) 22%,var(--sf))}
+.funnel .fr:nth-child(5){width:50%;background:var(--red);color:#fff}
+.funnel .fr span{font-size:13.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--sf);color:var(--ink)}
+.funnel .fr:nth-child(5) span{background:#fff;color:var(--red)}
+.funnel .fl2{font-size:12.5px;font-weight:700;color:var(--mu)}
+.change{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
+.change .old{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px;color:var(--mu)}
+.change .arr{font-size:22px;font-weight:800;color:var(--red)}
+@media(max-width:600px){.change{grid-template-columns:1fr}.change .arr{transform:rotate(90deg);justify-self:center}}
+/* orbit */
+.orbit{position:relative;width:min(100%,380px);aspect-ratio:1;margin:0 auto}
+.orbit::before{content:"";position:absolute;inset:14%;border-radius:50%;border:2px dashed var(--rln)}
+.o-c{position:absolute;inset:34%;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;text-align:center;font-weight:800;font-size:clamp(13px,3.4vw,16px);box-shadow:0 12px 30px rgba(200,16,46,.3)}
+.o-n{position:absolute;transform:translate(-50%,-50%);width:clamp(84px,27%,118px);min-height:44px;padding:8px 6px;border-radius:14px;background:var(--sf);border:1px solid var(--ln);font-size:12.5px;font-weight:700;line-height:1.25;box-shadow:var(--sh);transition:all .35s var(--e)}
+.o-n.on{background:var(--gold);border-color:var(--gold);color:#fff;transform:translate(-50%,-50%) scale(1.08)}
+/* pyramid */
+.pyr{width:100%;max-width:460px;display:block;margin:0 auto}
+.pyr g{cursor:pointer}
+.pyr polygon{transition:fill .35s,transform .35s}
+.pyr text{pointer-events:none;font-family:var(--f);font-weight:700}
+/* spectrum */
+.spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;position:relative}
+.spec .box{text-align:center}
+.spec .box.mid{border:2px solid var(--red);background:var(--rbg)}
+@media(max-width:600px){.spec{grid-template-columns:1fr}}
+.track{position:relative;height:14px;border-radius:99px;background:linear-gradient(90deg,var(--gbg),var(--rbg),var(--red));margin:44px 6px 34px}
+.mk{position:absolute;top:50%;transform:translate(-50%,-50%);width:18px;height:18px;border-radius:50%;background:var(--sf);border:3px solid var(--ink)}
+.mk span{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12.5px;font-weight:700}
+.mk.u span{bottom:24px}.mk.d span{top:24px}
+.mk.p{border-color:var(--gold);background:var(--gold)}
+/* sort game */
+.sg{display:grid;gap:8px}
+.sg-r{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;border-radius:14px;background:var(--sf2);border:1px solid var(--ln)}
+.sg-r p{font-size:14.5px;font-weight:600;flex:1 1 220px}
+.sg-r .bs{display:flex;gap:6px}
+.sg-r .bs button{min-width:70px;min-height:40px;border-radius:10px;border:1px solid var(--ln);background:var(--sf);font-weight:700;font-size:13.5px}
+.sg-r .bs button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.sg-r .bs button.no{background:var(--bad);border-color:var(--bad);color:#fff}
+/* layers */
+.layers{display:grid;gap:8px}
+.ly{display:grid;grid-template-columns:140px minmax(0,1fr);gap:12px;align-items:center;padding:12px 14px;border-radius:14px}
+.ly b{font-size:14.5px}.ly p{font-size:14px}
+.ly:nth-child(1){background:var(--red);color:#fff}
+.ly:nth-child(2){background:color-mix(in srgb,var(--red) 20%,var(--sf));}
+.ly:nth-child(3){background:var(--rbg)}
+@media(max-width:560px){.ly{grid-template-columns:1fr;gap:2px}}
+.res{margin-top:10px;padding:12px 14px;border-radius:14px;font-size:14.5px;font-weight:600;animation:fl .4s var(--e)}
+.res.ok{background:var(--okbg);color:var(--ok)}.res.no{background:var(--badbg);color:var(--bad)}
+/* reveal cards */
+.rv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:760px){.rv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.rv{grid-template-columns:1fr}}
+.rc{min-height:112px;padding:14px;border-radius:16px;text-align:left;background:var(--sf2);border:1px solid var(--ln);display:flex;flex-direction:column;justify-content:space-between;gap:8px;transition:background .35s,color .35s}
+.rc .q{font-weight:800;font-size:15px}.rc .a{font-size:14px;color:var(--mu)}
+.rc.on{background:var(--red);border-color:var(--red);color:#fff}.rc.on .a{color:#ffe4e8;font-weight:600}
+/* constitution timeline */
+.ct{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.cs{padding:12px 10px;border-radius:14px;text-align:left;border:2px solid transparent;transition:all .35s var(--e);min-height:92px}
+.cs .y{font-size:12.5px;font-weight:700;opacity:.85}.cs .n{font-size:15px;font-weight:800;line-height:1.2;margin-top:2px}
+.cs.k{background:var(--rbg);color:var(--red2)}.cs.f{background:var(--gbg);color:var(--gold)}
+.cs.on{border-color:currentColor;transform:translateY(-4px);box-shadow:var(--sh2)}
+@media(max-width:600px){.ct{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mu);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:18px;align-items:center}
+@media(max-width:700px){.calc{grid-template-columns:1fr}}
+.calc .in{display:grid;gap:10px}
+.calc .big{font-size:clamp(40px,8vw,60px);font-weight:800;letter-spacing:-.04em;color:var(--red2);line-height:1}
+.calc input[type=range]{width:100%;accent-color:var(--red);height:32px}
+.calc input[type=number]{width:120px;height:46px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);padding:0 12px;font-size:16px;font-weight:700}
+.bars{display:grid;gap:12px}
+.br .t{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:700}
+.br .t span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.br .tr{height:16px;border-radius:99px;background:var(--ln2);overflow:hidden;margin-top:5px}
+.br .tr i{display:block;height:100%;border-radius:99px;transition:width .6s var(--e)}
+.br .f{font-size:12.5px;color:var(--mu);margin-top:3px}
+/* adendum */
+.adn{display:grid;gap:6px;max-width:440px}
+.adn div{padding:10px 14px;border-radius:12px;font-size:14px;font-weight:600}
+.adn .o{background:var(--sf2);border:1px solid var(--ln)}
+.adn .n{background:var(--gbg);color:var(--gold);border:1px dashed var(--gold);animation:fl .5s var(--e) both}
+/* lembaga */
+.lb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.lb{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lbc{padding:14px;border-radius:16px;text-align:left;background:var(--sf2);border:1px solid var(--ln);min-height:88px;transition:all .35s var(--e)}
+.lbc .n{font-size:20px;font-weight:800}.lbc .s{font-size:12.5px;color:var(--mu);line-height:1.3}
+.lbc.on{background:var(--red);border-color:var(--red);color:#fff}.lbc.on .s{color:#ffe4e8}
+.shift{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.shift .p{padding:12px 16px;border-radius:14px;font-weight:800}
+.shift .a{flex:1;min-width:80px;height:4px;background:linear-gradient(90deg,var(--mu),var(--red));border-radius:9px;position:relative}
+.shift .a::after{content:"";position:absolute;right:-2px;top:-6px;border:8px solid transparent;border-left-color:var(--red);border-right:0}
+/* kedaulatan diagram */
+.kd{display:grid;gap:10px;justify-items:center;padding:16px;border-radius:18px;background:var(--sf2);border:1px solid var(--ln)}
+.kd .n{padding:10px 16px;border-radius:12px;font-weight:800;font-size:14px;text-align:center;background:var(--sf);border:1px solid var(--ln)}
+.kd .n.top{background:var(--red);color:#fff;border-color:var(--red)}
+.kd .n.uud{background:var(--gold);color:#fff;border-color:var(--gold)}
+.kd .row{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.kd .row .n{padding:8px 11px;font-size:13px}
+.kd .dn{width:2px;height:20px;background:var(--mu)}
+.kd .eq{font-size:12.5px;color:var(--mu);font-weight:600;text-align:center}
+.kd.anim .n{animation:fl .45s var(--e) both}
+/* pillars */
+.pil{width:100%;max-width:560px;display:block;margin:0 auto}
+.pil g{cursor:pointer}.pil text{font-family:var(--f);font-weight:800;pointer-events:none}
+.pl-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:12px}
+@media(max-width:560px){.pl-list{grid-template-columns:1fr}}
+.pl-list button{text-align:left;padding:9px 12px;border-radius:12px;font-size:14px;font-weight:600;background:var(--sf2);border:1px solid var(--ln);min-height:44px}
+.pl-list button.on{background:var(--red);color:#fff;border-color:var(--red)}
+.pl-list button.rol{border-color:var(--gold)}
+/* dots */
+.dots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;max-width:420px;margin:0 auto}
+.dot{aspect-ratio:1;border-radius:50%;background:var(--red);transition:all .45s var(--e)}
+.dot.m{background:var(--gold)}
+.dots.may .dot.m{opacity:.25;transform:scale(.7)}
+.dots.mus .dot{box-shadow:0 0 0 4px var(--gbg)}
+/* periode bar */
+.per{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.per div{padding:12px;border-radius:12px;text-align:center;font-weight:800;font-size:14px}
+.per .a{background:var(--red);color:#fff}.per .x{background:var(--sf2);color:var(--mu);text-decoration:line-through;border:1px dashed var(--ln)}
+/* balance */
+.bal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:600px){.bal{grid-template-columns:1fr}}
+/* checklist */
+.ck{display:grid;gap:6px}
+.ck button{display:flex;align-items:center;gap:12px;text-align:left;padding:10px 14px;border-radius:14px;background:var(--sf2);border:1px solid var(--ln);font-size:14.5px;font-weight:600;min-height:48px}
+.ck .bx{width:24px;height:24px;border-radius:7px;border:2px solid var(--ln);display:grid;place-items:center;flex-shrink:0;transition:all .3s;color:#fff;font-size:14px}
+.ck button.on .bx{background:var(--ok);border-color:var(--ok)}
+.share{margin-top:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+/* gauge */
+.gauge{position:relative;margin:50px 4px 10px}
+.gb{display:grid;grid-template-columns:4fr 2fr 2fr 2fr;height:22px;border-radius:99px;overflow:hidden}
+.gb i:nth-child(1){background:var(--badbg)}.gb i:nth-child(2){background:var(--gbg)}.gb i:nth-child(3){background:var(--rbg)}.gb i:nth-child(4){background:var(--okbg)}
+.gl{display:grid;grid-template-columns:4fr 2fr 2fr 2fr;font-size:12px;font-weight:700;color:var(--mu);margin-top:6px;text-align:center}
+.gm{position:absolute;top:-40px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}
+.gm span{background:var(--red);color:#fff;font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.gm i{width:3px;height:30px;background:var(--red)}
+/* bernalar */
+.bn4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:700px){.bn4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bnn{padding:14px;border-radius:16px;background:var(--sf2);border:1px solid var(--ln);transition:all .4s var(--e);opacity:.5}
+.bnn .k{width:30px;height:30px;border-radius:50%;background:var(--ln);display:grid;place-items:center;font-weight:800;font-size:13px;margin-bottom:6px}
+.bnn h5{font-size:14px;font-weight:800;line-height:1.3}.bnn p{font-size:13.5px;margin-top:4px;color:var(--mu)}
+.bnn.on{opacity:1}.bnn.on .k{background:var(--red);color:#fff}
+.bnn.cur{border-color:var(--red);box-shadow:var(--sh2);transform:translateY(-3px)}
+
+/* quiz */
+.qz{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media(max-width:900px){.qz{grid-template-columns:minmax(0,1fr)}.qside{order:-1}}
+.qcard{padding:24px}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.qno{font-size:13px;font-weight:800;color:var(--mu)}
+.qq{font-size:clamp(17px,2.2vw,19px);font-weight:700;line-height:1.5;margin:14px 0 18px}
+.qq .se{display:block;margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--sf2);font-weight:600;font-size:15.5px}
+.qq .se b{color:var(--red2)}
+.opts{display:grid;gap:8px}
+.op{display:flex;align-items:flex-start;gap:12px;text-align:left;padding:12px 14px;border-radius:14px;border:1.5px solid var(--ln);background:var(--sf);font-size:15.5px;font-weight:600;min-height:52px;transition:border-color .25s,background .25s,transform .25s var(--e)}
+.op:hover{border-color:var(--rln);transform:translateX(3px)}
+.op .l{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--ln2);flex-shrink:0;transition:all .3s}
+.op.ok{border-color:var(--ok);background:var(--okbg)}.op.ok .l{background:var(--ok);color:#fff}
+.op.no{border-color:var(--bad);background:var(--badbg)}.op.no .l{background:var(--bad);color:#fff}
+.opts.lock .op{pointer-events:none}.opts.lock .op:not(.ok):not(.no){opacity:.55}
+.why{margin-top:14px;padding:14px 16px;border-radius:16px;font-size:15px;animation:fl .45s var(--e)}
+.why.ok{background:var(--okbg)}.why.no{background:var(--badbg)}
+.why h5{font-size:15px;font-weight:800;margin-bottom:3px}
+.why.ok h5{color:var(--ok)}.why.no h5{color:var(--bad)}
+.why a{display:inline-flex;margin-top:8px;font-weight:700;color:var(--red2);font-size:14.5px;min-height:32px;align-items:center}
+.qfoot{display:flex;justify-content:space-between;gap:10px;margin-top:18px;padding-top:16px;border-top:1px solid var(--ln)}
+.qside{display:grid;gap:12px}
+.qs{padding:18px}
+.score{display:flex;align-items:baseline;gap:8px}
+.score .v{font-size:44px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.score .o{color:var(--mu);font-weight:700}
+.sbar{display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--ln2);margin:12px 0 8px}
+.sbar i{display:block;height:100%;transition:width .6s var(--e)}
+.sl{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mu);font-weight:600}
+.sl i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.grid45{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin-top:12px}
+.grid45 button{height:38px;border-radius:10px;font-size:13px;font-weight:800;background:var(--sf2);border:1px solid var(--ln);transition:all .25s}
+.grid45 button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.grid45 button.no{background:var(--bad);border-color:var(--bad);color:#fff}
+.grid45 button.cur{outline:3px solid var(--gold);outline-offset:1px}
+.fin{padding:26px;text-align:center}
+.fin .v{font-size:clamp(48px,9vw,72px);font-weight:800;letter-spacing:-.04em;color:var(--red2);line-height:1}
+.fin p{color:var(--mu);margin:8px auto 16px;max-width:460px}
+.empty{padding:30px;text-align:center;color:var(--mu)}
+
+/* footer, toast, modal */
+footer{background:var(--red);color:#ffe4e8;margin-top:30px;position:relative;overflow:hidden}
+footer::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.07);right:-120px;top:-180px}
+.f-top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;padding:50px 0 34px;position:relative}
+@media(max-width:760px){.f-top{grid-template-columns:1fr}}
+.f-brand{font-size:26px;font-weight:800;color:#fff;letter-spacing:-.03em;line-height:1.15}
+.f-top p{font-size:14px;margin-top:8px;max-width:320px}
+.f-h{font-size:13px;font-weight:800;color:#fff;margin-bottom:10px}
+.f-links a{display:block;color:#ffe4e8;text-decoration:none;padding:4px 0;font-size:14.5px;transition:transform .3s var(--e)}
+.f-links a:hover{color:#fff;transform:translateX(4px)}
+.f-act{display:grid;gap:8px}
+.f-act button{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:14px;font-weight:700;min-height:44px}
+.f-big{font-size:clamp(34px,9vw,104px);font-weight:800;letter-spacing:-.06em;line-height:.9;color:rgba(255,255,255,.09);white-space:nowrap;overflow:hidden;user-select:none}
+.f-bot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 0 24px;border-top:1px solid rgba(255,255,255,.15);font-size:13px}
+.f-bot button{color:#fff;font-weight:700;font-size:13px}
+#toasts{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:150;display:grid;gap:8px;pointer-events:none;width:max-content;max-width:calc(100% - 32px)}
+.toast{background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:12px;font-size:14px;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.25);animation:fl .4s var(--e)}
+.mbg{position:fixed;inset:0;background:rgba(20,8,10,.45);z-index:120;display:none;place-items:center;padding:20px}
+.mbg.open{display:grid}
+.modal{width:100%;max-width:380px;background:var(--sf);border-radius:22px;padding:24px;box-shadow:var(--sh2);animation:fl .4s var(--e)}
+.modal h3{font-size:19px;font-weight:800}.modal p{color:var(--mu);font-size:14.5px;margin:6px 0 18px}
+.modal .row{display:flex;gap:8px;justify-content:flex-end}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="intro" aria-hidden="true"><div><div class="t">Belajar Pancasila XI</div><div class="s">Menyiapkan materi ASAS…</div><div class="bar"><i></i></div></div></div>
+<div class="progress" id="progress"></div>
+
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#beranda">
+      <span class="logo"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2.5l2.7 6.1 6.6.6-5 4.4 1.5 6.5L12 16.7l-5.8 3.4 1.5-6.5-5-4.4 6.6-.6z"/></svg></span>
+      <span class="tx">Pancasila XI</span>
+    </a>
+    <nav class="menu" id="menu">
+      <span class="pill" id="pill"></span>
+      <a href="#beranda" data-p="beranda">Beranda</a>
+      <a href="#bab1" data-p="bab1">Bab 1</a>
+      <a href="#bab2" data-p="bab2">Bab 2</a>
+      <a href="#latihan" data-p="latihan">Latihan</a>
+    </nav>
+    <div class="tools"><button class="ibtn on" id="btnSfx" aria-label="Efek suara" title="Efek suara"><svg id="icoS" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg></button></div>
+  </div>
+</header>
+
+<main>
+<!-- BERANDA -->
+<section class="page" data-p="beranda">
+  <div class="hero"><div class="wrap hero-g">
+    <div>
+      <span class="tag st">Persiapan ASAS · Kelas XI</span>
+      <h1 class="st" style="--i:1">Belajar Pancasila yang <span class="hl">nggak kaku</span>.</h1>
+      <p class="lead st" style="--i:2">Materi Bab 1 dan Bab 2 disusun jadi alur langkah demi langkah. Tiap topik ada visual yang bisa diklik, lalu ditutup 45 latihan soal pilihan ganda lengkap dengan pembahasan.</p>
+      <div class="cta st" style="--i:3">
+        <a href="#bab1" class="btn primary big">Mulai dari Bab 1 →</a>
+        <a href="#latihan" class="btn big">Langsung latihan soal</a>
+      </div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <div class="blob b1"></div><div class="blob b2"></div>
+      <div class="fcard fc1"><div class="fl">LIMA SILA</div><div class="mini-sila" id="miniSila"></div></div>
+      <div class="fcard fc2"><div class="fl">TOPIK SELESAI</div><div class="fbig" id="heroDone">0</div><div class="fs">dari 22 topik</div></div>
+      <div class="fcard fc3"><div class="fl">SKOR LATIHAN</div><div class="fbig g" id="heroScore">–</div><div class="fs" id="heroScoreS">belum mulai</div></div>
+      <div class="stk">45<br>soal</div>
+    </div>
+  </div></div>
+  <div class="marq" aria-hidden="true"><div class="marq-t" id="marq"></div></div>
+  <div class="wrap">
+    <div class="kpis st" style="--i:4">
+      <div class="kpi"><div class="v">2</div><div class="l">Bab</div><div class="s">Pancasila &amp; Demokrasi</div></div>
+      <div class="kpi"><div class="v">22</div><div class="l">Topik</div><div class="s">9 + 13 langkah</div></div>
+      <div class="kpi"><div class="v">45</div><div class="l">Soal latihan</div><div class="s">dengan pembahasan</div></div>
+      <div class="kpi"><div class="v" id="kpiPct">0%</div><div class="l">Progres kamu</div><div class="s">tersimpan di browser ini</div></div>
+    </div>
+    <div class="sec">Isi</div>
+    <div class="toc">
+      <a href="#bab1" class="card lift"><span class="bn">1</span><h3>Menjiwai Pancasila</h3><p>Sejarah perumusan, kedudukan, ideologi dunia, ideologi terbuka.</p><div class="pb"><i id="pb1" style="width:0"></i></div><span class="go">Buka Bab 1 →</span></a>
+      <a href="#bab2" class="card lift"><span class="bn">2</span><h3>Demokrasi &amp; UUD 1945</h3><p>Periodisasi konstitusi, amandemen, lembaga negara, demokrasi digital.</p><div class="pb"><i id="pb2" style="width:0"></i></div><span class="go">Buka Bab 2 →</span></a>
+      <a href="#latihan" class="card lift"><span class="bn">3</span><h3>Latihan 45 Soal</h3><p>Langsung tahu benar atau salah, plus alasan dan tautan ke materinya.</p><div class="pb"><i id="pb3" style="width:0"></i></div><span class="go">Mulai latihan →</span></a>
+    </div>
+    <div class="sec">Cara belajarnya</div>
+    <div class="howto">
+      <div class="card"><span class="n">1</span><div><h4>Ikuti alurnya</h4><p>Buka satu topik, baca penjelasan singkatnya, lalu tekan Lanjut.</p></div></div>
+      <div class="card"><span class="n">2</span><div><h4>Klik visualnya</h4><p>Garis waktu, piramida, dan kalkulator bisa disentuh. Coba-coba sampai paham.</p></div></div>
+      <div class="card"><span class="n">3</span><div><h4>Uji di latihan</h4><p>Kalau salah, buka tautan "Pelajari lagi" untuk balik ke materinya.</p></div></div>
+    </div>
+    <div class="sec">Angka &amp; tanggal wajib hafal</div>
+    <div class="hafal" id="hafal"></div>
+  </div>
+</section>
+
+<!-- BAB 1 -->
+<section class="page" data-p="bab1">
+  <div class="wrap">
+    <div class="phead"><div class="pnum st"><b>Bab 1</b> · 9 topik</div><h1 class="st" style="--i:1">Menjiwai Pancasila</h1><p class="st" style="--i:2">Dari sidang BPUPKI sampai Pancasila sebagai ideologi terbuka. Pilih topik di samping atau ikuti urutannya.</p></div>
+    <div class="st" style="--i:3" id="t-b1"></div>
+  </div>
+</section>
+
+<!-- BAB 2 -->
+<section class="page" data-p="bab2">
+  <div class="wrap">
+    <div class="phead"><div class="pnum st"><b>Bab 2</b> · 13 topik</div><h1 class="st" style="--i:1">Demokrasi Berdasarkan UUD NRI 1945</h1><p class="st" style="--i:2">Konstitusi, amandemen, lembaga negara, sampai etika demokrasi di era digital.</p></div>
+    <div class="st" style="--i:3" id="t-b2"></div>
+  </div>
+</section>
+
+<!-- LATIHAN -->
+<section class="page" data-p="latihan">
+  <div class="wrap">
+    <div class="phead"><div class="pnum st"><b>Latihan</b> · 45 soal</div><h1 class="st" style="--i:1">Latihan Soal ASAS</h1><p class="st" style="--i:2">Pilih jawaban, langsung muncul pembahasannya. Jawabanmu tersimpan, jadi bisa dilanjut nanti.</p></div>
+    <div class="st" style="--i:3;margin-bottom:14px"><div class="seg" id="qFilter"><button data-f="all" class="on">Semua</button><button data-f="1">Bab 1</button><button data-f="2">Bab 2</button><button data-f="no">Yang salah</button></div></div>
+    <div class="qz st" style="--i:4">
+      <div id="qMain"></div>
+      <aside class="qside">
+        <div class="card qs">
+          <div class="hint" style="font-weight:700">Skor kamu</div>
+          <div class="score"><span class="v" id="sc">0</span><span class="o" id="scO">/ 45 benar</span></div>
+          <div class="sbar"><i id="sbOk" style="background:var(--ok);width:0"></i><i id="sbNo" style="background:var(--bad);width:0"></i></div>
+          <div class="sl"><span><i style="background:var(--ok)"></i><b id="nOk">0</b> benar</span><span><i style="background:var(--bad)"></i><b id="nNo">0</b> salah</span><span><i style="background:var(--ln)"></i><b id="nBl">45</b> belum</span></div>
+          <div class="grid45" id="grid"></div>
+          <button class="btn" style="width:100%;margin-top:14px" data-a="qreset">Ulangi dari awal</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div><div class="f-brand">Belajar Pancasila XI.</div><p>Ringkasan materi Bab 1 dan Bab 2 sesuai kisi-kisi ASAS, dengan visual interaktif dan 45 latihan soal.</p></div>
+      <div><div class="f-h">Halaman</div><div class="f-links"><a href="#beranda">Beranda</a><a href="#bab1">Bab 1 · Menjiwai Pancasila</a><a href="#bab2">Bab 2 · Demokrasi</a><a href="#latihan">Latihan soal</a></div></div>
+      <div><div class="f-h">Lainnya</div><div class="f-act"><button data-a="sfx"><span id="fSfx">Matikan suara</span></button><button data-a="wipe">Hapus semua progres</button></div></div>
+    </div>
+    <div class="f-big" aria-hidden="true">Bhinneka Tunggal Ika</div>
+    <div class="f-bot"><span>Pendidikan Pancasila Kelas XI · Persiapan ASAS</span><button data-a="totop">Kembali ke atas ↑</button></div>
+  </div>
+</footer>
+
+<div class="mbg" id="modal" role="dialog" aria-modal="true" aria-labelledby="mT"><div class="modal"><h3 id="mT">Hapus progres?</h3><p id="mP">Topik yang sudah dibaca dan semua jawaban latihan akan dihapus.</p><div class="row"><button class="btn" data-a="mno">Batal</button><button class="btn primary" data-a="myes">Hapus</button></div></div></div>
+<div id="toasts"></div>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const KEY='pkn11-v1';
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){saved={}}
+const S={page:null,step:{b1:saved.s1||0,b2:saved.s2||0},done:new Set(saved.done||[]),ans:saved.ans||{},sfx:saved.sfx!==false,qf:'all',qi:0,
+  sel:{ev:4,kd:0,sila:0,cs:0,lb:'MK',kdm:'after',pil:3,bn:0,mm:'may',n:600}, sort:{}, tebak:{}, terbuka:null, ck:new Set(), rv:new Set()};
+function save(){try{localStorage.setItem(KEY,JSON.stringify({s1:S.step.b1,s2:S.step.b2,done:[...S.done],ans:S.ans,sfx:S.sfx}))}catch(e){}}
+
+/* ---------- suara ---------- */
+const SFX={ctx:null,
+  tone(f1,f2,d,type='sine',v=.05,dl=0){if(!S.sfx)return;try{if(!this.ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;this.ctx=new A()}const c=this.ctx;if(c.state==='suspended')c.resume();const t=c.currentTime+dl,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(c.destination);o.start(t);o.stop(t+d+.02)}catch(e){}},
+  click(){this.tone(620,880,.07)},pop(){this.tone(420,760,.12,'triangle')},step(){this.tone(520,700,.08);this.tone(780,1040,.1,'sine',.035,.06)},
+  ok(){this.tone(660,null,.12);this.tone(990,null,.2,'sine',.05,.09)},no(){this.tone(300,190,.22,'triangle',.06)},
+  win(){[523,659,784,1047].forEach((f,i)=>this.tone(f,null,.18,'sine',.05,i*.09))}};
+
+/* ---------- data materi ---------- */
+const SILA=['Ketuhanan Yang Maha Esa','Kemanusiaan yang Adil dan Beradab','Persatuan Indonesia','Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan','Keadilan Sosial bagi Seluruh Rakyat Indonesia'];
+const SILA_S=['Ketuhanan','Kemanusiaan','Persatuan','Kerakyatan','Keadilan sosial'];
+const EV=[
+ ['1 Mar 1945','BPUPKI dibentuk','Jepang membentuk <b>BPUPKI</b> (Badan Penyelidik Usaha-Usaha Persiapan Kemerdekaan Indonesia) untuk menyelidiki dan mempersiapkan hal-hal penting terkait kemerdekaan, termasuk dasar negara.'],
+ ['28 Mei 1945','BPUPKI diresmikan','BPUPKI diresmikan. Sidang pertamanya berlangsung <b>29 Mei sampai 1 Juni 1945</b> dengan topik utama perumusan dasar negara.'],
+ ['29 Mei 1945','Mohammad Yamin','<b>Mohammad Yamin</b> menyampaikan: Peri Kebangsaan, Peri Kemanusiaan, Peri Ketuhanan, Peri Kerakyatan, Kesejahteraan Rakyat.'],
+ ['31 Mei 1945','Soepomo','<b>Soepomo</b> menyampaikan: Persatuan, Kekeluargaan, Keseimbangan lahir dan batin, Musyawarah, Keadilan rakyat.'],
+ ['1 Jun 1945','Soekarno','<b>Soekarno</b> memperkenalkan istilah <b>Pancasila</b>: Kebangsaan Indonesia, Internasionalisme, Mufakat/Demokrasi, Kesejahteraan Sosial, Ketuhanan. Tanggal ini diperingati sebagai <b>Hari Lahir Pancasila</b>.'],
+ ['22 Jun 1945','Piagam Jakarta','<b>Panitia Sembilan</b> menghasilkan <b>Piagam Jakarta</b> yang memuat rumusan awal Pancasila.'],
+ ['7 Agu 1945','PPKI dibentuk','<b>PPKI</b> (Panitia Persiapan Kemerdekaan Indonesia) dibentuk.'],
+ ['18 Agu 1945','Sidang PPKI','PPKI <b>mengesahkan UUD 1945</b>, memilih <b>Soekarno</b> sebagai Presiden dan <b>Mohammad Hatta</b> sebagai Wakil Presiden, dan menetapkan tugas presiden untuk sementara dibantu Komite Nasional. Sila pertama menjadi "Ketuhanan Yang Maha Esa".']
+];
+const P9=['Soekarno','Mohammad Hatta','Mohammad Yamin','Ahmad Soebardjo','A.A. Maramis','Abdul Kahar Muzakir','Abikoesno Tjokrosoejoso','Agus Salim','Wahid Hasyim'];
+const KD=[
+ ['Dasar Negara','Pancasila jadi landasan penyelenggaraan negara. Semua peraturan tidak boleh bertentangan dengan Pancasila, dan kebijakan pemerintah harus berdasarkan nilai Pancasila.','Undang-undang baru dibatalkan karena bertentangan dengan nilai Pancasila.'],
+ ['Philosophische Grondslag','Artinya <b>dasar filsafat negara</b>: fondasi pemikiran dan filsafat yang mendasari berdirinya Negara Indonesia.','Bedanya dengan "dasar negara": yang ini menekankan fondasi <b>pemikiran/filsafat</b>, bukan landasan penyelenggaraan.'],
+ ['Weltanschauung','Artinya <b>pandangan hidup bangsa</b>: cara bangsa Indonesia memandang kehidupan. Pedoman bersikap, mengambil keputusan, menyelesaikan konflik.','Mengutamakan musyawarah daripada memaksakan kehendak.'],
+ ['Meja Statis','Konsep dari <b>Soekarno</b>. Pancasila sebagai <b>titik temu / pemersatu</b> bangsa yang punya banyak perbedaan agama, suku, bahasa, dan budaya.','Sekolah dengan siswa beragam suku dan agama memakai Pancasila sebagai landasan bersama.'],
+ ['Leitstar Dinamis','Pancasila sebagai <b>bintang penuntun</b> yang mengarahkan bangsa Indonesia dalam mencapai tujuan.','Arah pembangunan nasional dipandu nilai keadilan sosial.']
+];
+const IDEO=[
+ {n:'Liberalisme',f:'Kebebasan individu',c:['Mengutamakan kebebasan individu','Menjunjung tinggi HAM','Membatasi campur tangan pemerintah','Ruang besar untuk berpendapat dan berusaha'],x:6},
+ {n:'Kapitalisme',f:'Kepemilikan pribadi & keuntungan',c:['Kepemilikan pribadi atas alat produksi','Kebebasan pasar dan persaingan usaha','Motif mencari keuntungan','Harga ditentukan permintaan dan penawaran'],x:16},
+ {n:'Sosialisme',f:'Kesetaraan sosial',c:['Mengutamakan kesetaraan sosial','Menekankan kepentingan bersama','Mengurangi kesenjangan ekonomi','Negara berperan besar mengatur ekonomi'],x:70},
+ {n:'Fasisme',f:'Kekuasaan negara & pemimpin',c:['Mengagungkan negara dan pemimpin','Pemerintahan otoriter, menolak oposisi','Membatasi kebebasan individu','Nasionalisme ekstrem'],x:95}
+];
+const TEBAK=[
+ ['Pemerintah membebaskan masyarakat mendirikan usaha dan menentukan pilihan ekonominya, dengan campur tangan negara yang terbatas.',0],
+ ['Pemerintah mengelola sektor-sektor penting agar hasil pembangunan dinikmati lebih merata.',2],
+ ['Pemimpin negara melarang kritik terhadap pemerintah dan mengendalikan seluruh kehidupan politik.',3],
+ ['Perusahaan swasta bebas bersaing menentukan harga dan memproduksi barang untuk memperoleh keuntungan.',1]
+];
+const SORT=[['Menghormati teman yang berbeda agama',1],['Menolong korban bencana tanpa diskriminasi',2],['Tidak memaksakan keyakinan kepada orang lain',1],['Membantu orang yang mengalami kesulitan',2],['Menghargai martabat setiap manusia',2]];
+const ISU=[['Perundungan di media sosial','Menghormati martabat manusia'],['Berita palsu','Memeriksa kebenaran informasi'],['Konflik antaragama','Menghargai perbedaan'],['Diskriminasi','Memperlakukan semua orang secara adil'],['Perdebatan politik','Mengutamakan dialog'],['Ketimpangan sosial','Mendorong keadilan sosial']];
+const CONST=[
+ {y:'1945–1949',n:'UUD 1945',b:'Kesatuan',s:'Presidensial',f:0,d:'Disahkan PPKI 18 Agustus 1945 (berlaku sampai 27 Des 1949). Bentuk pemerintahan republik; presiden memegang kekuasaan pemerintahan. Sering disebut <b>Revolutiegrondwet</b>: konstitusi yang dibuat dalam suasana revolusi.'},
+ {y:'1949–1950',n:'Konstitusi RIS',b:'Federal / serikat',s:'Parlementer',f:1,d:'Berlaku 27 Des 1949 sampai 17 Agu 1950, setelah <b>Konferensi Meja Bundar (KMB)</b> di Den Haag. Ada negara-negara bagian. Presiden jadi kepala negara, pemerintahan dipimpin perdana menteri.'},
+ {y:'1950–1959',n:'UUDS 1950',b:'Kesatuan',s:'Parlementer',f:0,d:'Berlaku 17 Agu 1950 sampai 5 Jul 1959, setelah kembali ke negara kesatuan. Kabinet bertanggung jawab kepada parlemen dan sering berganti. Disebut <b>sementara</b> karena dipakai sampai Konstituante membentuk UUD tetap.'},
+ {y:'1959–sekarang',n:'UUD 1945',b:'Kesatuan',s:'Presidensial',f:0,d:'Kembali berlaku lewat <b>Dekrit Presiden 5 Juli 1959</b> setelah Konstituante gagal mencapai kesepakatan. Isi dekrit: bubarkan Konstituante, UUD 1945 berlaku lagi, UUDS 1950 tidak berlaku, bentuk MPRS dan DPAS. Diamandemen 4 kali (1999–2002).'}
+];
+const LB={
+ DPR:['Dewan Perwakilan Rakyat','Memegang kekuasaan membentuk UU (Pasal 20 Ayat 1). Juga mengawasi jalannya pemerintahan. Membahas RUU bersama Presiden.'],
+ DPD:['Dewan Perwakilan Daerah','Mewakili kepentingan daerah. Bisa mengajukan dan ikut membahas RUU tertentu: otonomi daerah, hubungan pusat-daerah, pemekaran daerah, sumber daya alam, perimbangan keuangan pusat-daerah, lalu mengawasi pelaksanaannya.'],
+ MPR:['Majelis Permusyawaratan Rakyat','Mengubah dan menetapkan UUD. Setelah amandemen bukan lagi lembaga tertinggi negara.'],
+ MK:['Mahkamah Konstitusi','Dibentuk setelah amandemen (Pasal 24C). Menguji UU terhadap UUD, memutus sengketa kewenangan lembaga negara, memutus pembubaran partai politik, memutus perselisihan hasil pemilu, dan wajib memutus pendapat DPR soal dugaan pelanggaran Presiden/Wapres.'],
+ MA:['Mahkamah Agung','Mengadili pada tingkat kasasi dan menguji peraturan di bawah UU terhadap UU.'],
+ BPK:['Badan Pemeriksa Keuangan','Memeriksa pengelolaan dan tanggung jawab keuangan negara.']
+};
+const LBQ=[['Sebuah UU dianggap bertentangan dengan UUD 1945.','MK'],['Peraturan daerah dianggap bertentangan dengan undang-undang.','MA'],['RUU tentang pemekaran provinsi baru diusulkan.','DPD'],['Ada dugaan penyimpangan anggaran kementerian.','BPK']];
+const AG=[['Akuntabilitas','Pemegang kekuasaan mempertanggungjawabkan kebijakan dan tindakannya kepada rakyat.','Pemerintah menjelaskan penggunaan anggaran negara.'],['Rotasi kekuasaan','Pergantian pemimpin berlangsung teratur dan damai.','Pergantian presiden melalui pemilu.'],['Rekrutmen politik terbuka','Setiap warga punya kesempatan berpartisipasi dalam politik sesuai hukum.','Warga mencalonkan diri jadi anggota legislatif jika memenuhi syarat.'],['Pemilihan umum','Rakyat memilih pemimpin secara bebas dan berkala.','Pemilu langsung, umum, bebas, rahasia, jujur, adil.'],['Pemenuhan hak-hak dasar','Negara menjamin hak dasar masyarakat.','Kebebasan berpendapat, berserikat, berkumpul, perlindungan hukum.']];
+const PIL=['Berdasarkan Ketuhanan Yang Maha Esa','Dengan kecerdasan','Berkedaulatan rakyat','Dengan rule of law','Dengan pembagian kekuasaan negara','Dengan hak asasi manusia','Dengan pengadilan yang merdeka','Dengan otonomi daerah','Dengan kemakmuran','Berkeadilan sosial'];
+const PASAL=[['Pasal 28','Kemerdekaan berserikat, berkumpul, mengeluarkan pikiran dengan lisan dan tulisan, ditetapkan dengan UU.'],['Pasal 28E (3)','Setiap orang berhak atas kebebasan berserikat, berkumpul, dan mengeluarkan pendapat.'],['Pasal 28F','Hak berkomunikasi dan memperoleh informasi: mencari, memperoleh, memiliki, menyimpan, mengolah, menyampaikan.'],['Pasal 28J (2)','Hak dan kebebasan dibatasi UU demi hak orang lain, moral, nilai agama, keamanan, dan ketertiban umum.']];
+const CEK=['Periksa sumber berita','Periksa tanggal publikasi','Bandingkan dengan media terpercaya','Cek kesesuaian judul dan isi','Tahan dulu kalau belum terbukti'];
+const BN=[['Memperoleh & memproses informasi','Kumpulkan informasi dari berbagai sumber yang relevan.','Mencari sumber berita dan dokumen terkait tuduhan korupsi itu.'],['Menganalisis & mengevaluasi penalaran','Periksa apakah alasan dan buktinya masuk akal.','Memeriksa bukti dan membandingkan pemberitaan beberapa media.'],['Merefleksi pemikiran sendiri','Cek lagi pendapat dan kesimpulanmu sendiri.','Mengevaluasi: apakah aku terlalu cepat percaya?'],['Mengambil keputusan','Tentukan sikap berdasarkan informasi dan analisis.','Tidak menyebarkan berita sebelum kebenarannya jelas.']];
+
+/* ---------- helper tampilan ---------- */
+const tip=(t)=>`<div class="tip"><span class="m">Ingat</span><span>${t}</span></div>`;
+const h4=t=>`<h4 class="h4">${t}</h4>`;
+const p=t=>`<p class="lead2">${t}</p>`;
+
+/* ---------- langkah Bab 1 ---------- */
+const B1=[
+{t:'Sejarah perumusan',s:'BPUPKI sampai PPKI',v:()=>`
+ ${p('Ketuk titik di garis waktu buat lihat apa yang terjadi di tiap tanggal. Geser ke samping kalau belum kelihatan semua.')}
+ <div class="tl">${EV.map((e,i)=>`<button class="tl-n ${i===S.sel.ev?'on':''}" data-a="ev" data-i="${i}"><span class="tl-d">${e[0]}</span><span class="tl-dot"></span><span class="tl-t">${e[1]}</span></button>`).join('')}</div>
+ <div class="detail" id="evd">${EV[S.sel.ev][2]}</div>
+ ${h4('Dari lima, jadi tiga, jadi satu')}
+ <div class="funnel"><div class="fr">${['Kebangsaan','Internasionalisme','Mufakat','Kesejahteraan sosial','Ketuhanan'].map(x=>`<span>${x}</span>`).join('')}</div><div class="fl2">↓ Trisila</div><div class="fr">${['Sosio-nasionalisme','Sosio-demokrasi','Ketuhanan'].map(x=>`<span>${x}</span>`).join('')}</div><div class="fl2">↓ Ekasila</div><div class="fr"><span>Gotong royong</span></div></div>
+ ${h4('Piagam Jakarta → 18 Agustus 1945')}
+ <div class="change"><div class="box"><div class="hint">22 Juni 1945 · rumusan awal sila pertama</div><p class="old">"Ketuhanan, dengan kewajiban menjalankan syariat Islam bagi pemeluk-pemeluknya."</p></div><div class="arr">→</div><div class="box red"><div class="hint">18 Agustus 1945 · rumusan final</div><p><b>"Ketuhanan Yang Maha Esa."</b></p></div></div>
+ <p class="hint" style="margin-top:8px">Alasan perubahan: menjaga persatuan dan kesatuan bangsa serta mengakomodasi keberagaman masyarakat Indonesia.</p>
+ ${h4('Panitia Sembilan')}
+ <div class="chips">${P9.map(x=>`<span class="chip">${x}</span>`).join('')}</div>
+ ${h4('Urutan yang sering ditanya')}
+ <div class="flow"><div class="fn">BPUPKI<small>merumuskan dasar negara</small></div><span class="ar">→</span><div class="fn">Panitia Sembilan<small>Piagam Jakarta</small></div><span class="ar">→</span><div class="fn">PPKI<small>sahkan UUD 1945</small></div></div>
+ ${tip('Yamin <b>29 Mei</b>, Soepomo <b>31 Mei</b>, Soekarno <b>1 Juni</b>. Yang memperkenalkan istilah "Pancasila" itu Soekarno.')}`},
+{t:'Kedudukan Pancasila',s:'5 istilah penting',v:()=>`
+ ${p('Pancasila punya beberapa "peran". Ketuk tiap lingkaran buat lihat artinya dan contohnya.')}
+ <div class="orbit">${KD.map((k,i)=>{const a=(-90+i*72)*Math.PI/180;return `<button class="o-n ${i===S.sel.kd?'on':''}" style="left:${50+36*Math.cos(a)}%;top:${50+36*Math.sin(a)}%" data-a="kd" data-i="${i}">${k[0]}</button>`}).join('')}<div class="o-c">Pancasila</div></div>
+ <div id="kdd">${kdDetail()}</div>
+ ${h4('Jangan ketuker')}
+ <div class="scroll"><table class="tb"><thead><tr><th></th><th>Meja Statis</th><th>Leitstar Dinamis</th></tr></thead><tbody><tr><td>Fungsi</td><td>Mempersatukan bangsa</td><td>Menuntun arah bangsa</td></tr><tr><td>Kata kunci</td><td>Titik temu keberagaman</td><td>Pedoman mencapai tujuan</td></tr></tbody></table></div>
+ ${tip('Ada kata "titik temu" atau "pemersatu perbedaan"? Jawabannya <b>meja statis</b>. Ada kata "arah" atau "tujuan"? <b>Leitstar dinamis</b>.')}`},
+{t:'Hierarkis-piramidal',s:'Sila 1 menjiwai semua',v:()=>`
+ ${p('Kelima sila tersusun bertingkat dan saling menjiwai. Sila pertama jadi dasar yang menjiwai sila-sila di atasnya. Ketuk tiap lapisan.')}
+ ${pyramid()}
+ <div id="sld">${silaDetail()}</div>
+ ${h4('Pemikiran Mohammad Hatta')}
+ <div class="box">Sila Ketuhanan Yang Maha Esa jadi <b>dasar moral dan spiritual</b> bagi pelaksanaan sila lainnya. Nilai ketuhanan tidak boleh dipisahkan dari kehidupan sosial, politik, dan ekonomi.</div>
+ ${h4('Contoh kasus')}
+ <div class="box red"><p><b>Seseorang membantu korban bencana tanpa membedakan agama dan suku.</b></p><ul style="margin-top:6px"><li>Sila 1: didasari nilai ketuhanan</li><li>Sila 2: menghargai martabat manusia</li><li>Sila 3: memperkuat persatuan</li></ul></div>
+ ${tip('Satu tindakan bisa mencerminkan lebih dari satu sila. Kalau ada opsi "hanya sila ...", hati-hati, biasanya itu jebakan.')}`},
+{t:'Negara berketuhanan',s:'Bukan agama, bukan sekuler',v:()=>`
+ ${p('Indonesia ada di tengah: bukan negara agama, bukan juga negara sekuler.')}
+ <div class="spec"><div class="box"><h5>Negara agama</h5><p>Agama tertentu jadi dasar resmi penyelenggaraan negara.</p></div><div class="box mid"><span class="badge" style="margin-bottom:6px">Indonesia</span><h5>Negara berketuhanan</h5><p>Mengakui nilai Ketuhanan dan menjadikannya landasan hidup berbangsa dan bernegara.</p></div><div class="box"><h5>Negara sekuler</h5><p>Urusan agama dipisahkan dari penyelenggaraan negara.</p></div></div>
+ ${h4('Dasar konstitusionalnya')}
+ <div class="g3"><div class="box"><h5>Pembukaan UUD 1945</h5><p>Alinea keempat.</p></div><div class="box red"><h5>Pasal 29 Ayat (1)</h5><p>Negara berdasar atas Ketuhanan Yang Maha Esa.</p></div><div class="box red"><h5>Pasal 29 Ayat (2)</h5><p>Negara menjamin kemerdekaan tiap penduduk memeluk agama dan beribadat menurut agama dan kepercayaannya.</p></div></div>
+ ${tip('Kasus: pemerintah memberi fasilitas ibadah sesuai agama masing-masing, tapi tidak menjadikan satu agama sebagai dasar negara. Itu <b>negara berketuhanan</b>.')}`},
+{t:'Pengamalan sila 1 & 2',s:'Coba tebak silanya',v:()=>`
+ ${p('Tentukan tiap contoh ini paling mencerminkan sila ke berapa. Langsung ketahuan benar atau salah.')}
+ <div class="sg">${SORT.map((c,i)=>{const a=S.sort[i];return `<div class="sg-r"><p>${c[0]}</p><div class="bs">${[1,2].map(n=>`<button data-a="sort" data-i="${i}" data-n="${n}" class="${a===n?(n===c[1]?'ok':'no'):(a&&n===c[1]?'ok':'')}">Sila ${n}</button>`).join('')}</div></div>`}).join('')}</div>
+ <div class="g2" style="margin-top:14px"><div class="box"><h5>Sila 1 · ${SILA[0]}</h5><p>Menghormati keyakinan orang lain, tidak memaksakan agama.</p></div><div class="box"><h5>Sila 2 · ${SILA[1]}</h5><p>Menghargai martabat manusia, menolong tanpa diskriminasi.</p></div></div>
+ ${tip('Satu tindakan bisa mencerminkan lebih dari satu sila sekaligus. Di soal, pilih yang <b>paling</b> tampak.')}`},
+{t:'Hakikat ideologi',s:'Etimologi & fungsi',v:()=>`
+ <div class="flow" style="justify-content:center;margin:6px 0 16px"><div class="fn">Ideos / idea<small>gagasan, cita-cita</small></div><span class="ar">+</span><div class="fn">Logos<small>ilmu, pemikiran</small></div><span class="ar">=</span><div class="fn" style="background:var(--red);color:#fff;border-color:var(--red)">Ideologi<small style="color:#ffe4e8">ilmu tentang gagasan</small></div></div>
+ ${p('Ideologi = kumpulan gagasan, nilai, keyakinan, dan pandangan yang jadi pedoman suatu kelompok atau bangsa.')}
+ <div class="box red"><h5>Menurut Miriam Budiardjo</h5><p>Seperangkat nilai atau keyakinan yang secara menyeluruh dan mendalam membentuk pandangan seseorang atau kelompok terhadap dunia dan kehidupan.</p></div>
+ ${h4('Fungsi ideologi')}
+ <div class="rv">${['Memberi arah dan tujuan','Pedoman bertindak','Membentuk identitas bangsa','Menyatukan masyarakat','Dasar menyelesaikan masalah'].map((x,i)=>`<div class="rc"><span class="q">${i+1}</span><span class="a" style="color:var(--ink);font-weight:700">${x}</span></div>`).join('')}</div>`},
+{t:'Ideologi dunia',s:'Liberal, sosialis, fasis, kapitalis',v:()=>`
+ ${p('Gambaran sederhana: seberapa besar peran negara mengatur kehidupan. Pancasila berada di posisi seimbang.')}
+ <div class="track">${IDEO.map((d,i)=>`<span class="mk ${i%2?'d':'u'}" style="left:${d.x}%"><span>${d.n}</span></span>`).join('')}<span class="mk p d" style="left:45%"><span>Pancasila</span></span></div>
+ <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--mu);font-weight:600"><span>Negara sedikit ikut campur</span><span>Negara mengatur semuanya</span></div>
+ ${h4('Tebak ideologinya')}
+ <div class="sg">${TEBAK.map((c,i)=>{const a=S.tebak[i];return `<div class="sg-r" style="display:block"><p style="margin-bottom:8px">${c[0]}</p><div class="chips">${IDEO.map((d,j)=>`<button class="chip ${a===undefined?'':(j===c[1]?'ok':(a===j?'no':''))}" data-a="tebak" data-i="${i}" data-n="${j}" style="min-height:40px">${d.n}</button>`).join('')}</div></div>`}).join('')}</div>
+ ${h4('Ciri utama')}
+ <div class="g2">${IDEO.map(d=>`<div class="box"><h5>${d.n} · <span style="color:var(--red2)">${d.f}</span></h5><ul>${d.c.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
+ ${tip('Liberalisme ≠ kapitalisme. <b>Liberalisme</b> = ideologi kebebasan individu di berbagai bidang. <b>Kapitalisme</b> = sistem ekonomi kepemilikan pribadi dan mekanisme pasar. Berkaitan, tapi artinya beda.')}`},
+{t:'Ideologi terbuka',s:'Nilai dasar tetap',v:()=>`
+ ${p('Nilai dasarnya tetap, tapi penerapannya bisa menyesuaikan zaman. Lihat tiga tingkatan nilainya:')}
+ <div class="layers"><div class="ly"><b>Nilai dasar</b><p>Nilai pokok yang tetap. Contoh: lima sila Pancasila.</p></div><div class="ly"><b>Nilai instrumental</b><p>Penjabaran dalam aturan dan kebijakan. Contoh: UUD 1945, undang-undang.</p></div><div class="ly"><b>Nilai praksis</b><p>Pelaksanaan nyata sehari-hari. Contoh: menghormati perbedaan.</p></div></div>
+ ${h4('Cocok dengan ideologi terbuka atau tidak?')}
+ <div class="chips">${[['Aturan baru melindungi data pribadi, tetap berpedoman kemanusiaan dan keadilan',1],['Mengganti bunyi sila pertama agar lebih modern',0],['Musyawarah warga lewat forum digital',1]].map((c,i)=>`<button class="chip ${S.terbuka===i?'on':''}" data-a="terbuka" data-i="${i}" data-ok="${c[1]}" style="min-height:44px;text-align:left">${c[0]}</button>`).join('')}</div>
+ <div id="tbres"></div>
+ ${h4('Tiga dimensi ideologi terbuka')}
+ <div class="g3"><div class="box"><h5>Realitas</h5><p>Nilainya berasal dari kehidupan nyata. Contoh: gotong royong.</p></div><div class="box"><h5>Idealisme</h5><p>Mengandung cita-cita. Contoh: keadilan sosial bagi seluruh rakyat.</p></div><div class="box"><h5>Fleksibilitas</h5><p>Menyesuaikan zaman tanpa mengubah nilai dasar. Contoh: musyawarah lewat forum digital.</p></div></div>`},
+{t:'Isu kontemporer',s:'Sikap sesuai Pancasila',v:()=>`
+ ${p('Ketuk tiap masalah buat lihat sikap yang sesuai Pancasila.')}
+ <div class="rv">${ISU.map((x,i)=>`<button class="rc ${S.rv.has('i'+i)?'on':''}" data-a="rv" data-k="i${i}"><span class="q">${x[0]}</span><span class="a">${S.rv.has('i'+i)?x[1]:'Ketuk untuk lihat sikapnya'}</span></button>`).join('')}</div>
+ ${tip('Konflik sebaiknya diselesaikan lewat <b>dialog, musyawarah, dan mekanisme hukum</b>. Kebebasan berpendapat bukan alasan untuk menghina orang lain.')}`}
+];
+
+/* ---------- langkah Bab 2 ---------- */
+const B2=[
+{t:'Periodisasi konstitusi',s:'4 masa berlaku',v:()=>`
+ ${p('Konstitusi = hukum dasar pedoman penyelenggaraan negara. Ketuk tiap masa.')}
+ <div class="ct">${CONST.map((c,i)=>`<button class="cs ${c.f?'f':'k'} ${i===S.sel.cs?'on':''}" data-a="cs" data-i="${i}"><div class="y">${c.y}</div><div class="n">${c.n}</div></button>`).join('')}</div>
+ <div class="legend"><span><i style="background:var(--rbg)"></i>Negara kesatuan</span><span><i style="background:var(--gbg)"></i>Negara federal</span></div>
+ <div id="csd">${csDetail()}</div>
+ ${h4('Rantai sebab-akibat')}
+ <div class="flow"><div class="fn">KMB Den Haag</div><span class="ar">→</span><div class="fn">Konstitusi RIS</div></div>
+ <div class="flow" style="margin-top:8px"><div class="fn">Konstituante gagal</div><span class="ar">→</span><div class="fn">Dekrit 5 Juli 1959</div><span class="ar">→</span><div class="fn">Kembali ke UUD 1945</div></div>`},
+{t:'Amandemen & Pasal 37',s:'Coba kalkulatornya',v:()=>`
+ <div class="flow" style="margin-bottom:14px">${['1999','2000','2001','2002'].map((y,i)=>`<div class="fn">Ke-${i+1}<small>${y}</small></div>${i<3?'<span class="ar">→</span>':''}`).join('')}</div>
+ ${p('Tujuan amandemen: membatasi kekuasaan presiden, memperkuat demokrasi, menjamin HAM, memperjelas pembagian kekuasaan, menciptakan checks and balances.')}
+ ${h4('Kalkulator Pasal 37')}
+ <div class="calc box"><div class="in"><span class="hint" style="font-weight:700">Jumlah seluruh anggota MPR</span><span class="big" id="nBig">${S.sel.n}</span><input type="range" min="300" max="800" step="1" value="${S.sel.n}" id="nR" aria-label="Jumlah anggota MPR"><input type="number" min="3" max="2000" value="${S.sel.n}" id="nI" inputmode="numeric" aria-label="Ketik jumlah anggota MPR"></div><div class="bars" id="p37"></div></div>
+ <div class="scroll" style="margin-top:12px"><table class="tb"><thead><tr><th>Ketentuan</th><th>Syarat</th></tr></thead><tbody><tr><td>Pengusul</td><td>Minimal 1/3 anggota MPR</td></tr><tr><td>Bentuk usulan</td><td>Tertulis, menunjukkan bagian yang diubah dan alasannya</td></tr><tr><td>Kuorum sidang</td><td>Dihadiri minimal 2/3 anggota MPR</td></tr><tr><td>Persetujuan</td><td>Minimal 50% + 1 dari seluruh anggota MPR</td></tr><tr><td>Batas</td><td>Bentuk NKRI tidak dapat diubah</td></tr></tbody></table></div>
+ ${tip('<b>1/3</b> = pengusul, <b>2/3</b> = yang hadir, <b>50% + 1</b> = yang setuju. Contoh 600 anggota: 200, 400, 301.')}`,init:calc37},
+{t:'Kesepakatan dasar MPR',s:'Adendum & unamendable',v:()=>`
+ <div class="g2">${[['Tidak mengubah Pembukaan UUD 1945','Karena memuat dasar negara, tujuan negara, dan cita-cita kemerdekaan.'],['Mempertahankan NKRI','Bentuk negara kesatuan tidak boleh diubah: <b>unamendable provision</b>.'],['Mempertegas sistem presidensial',''],['Penjelasan yang normatif dimasukkan ke pasal-pasal',''],['Perubahan dengan teknik adendum','']].map((x,i)=>`<div class="box ${i<2?'red':''}"><h5>${i+1}. ${x[0]}</h5>${x[1]?`<p>${x[1]}</p>`:''}</div>`).join('')}</div>
+ ${h4('Seperti apa adendum itu?')}
+ ${p('Naskah asli tetap dipertahankan, perubahan ditambahkan sebagai bagian baru, dan ketentuan lama yang tidak diubah tetap berlaku.')}
+ <div class="adn" id="adn"><div class="o">Naskah asli UUD 1945</div></div>
+ <div style="margin-top:10px"><button class="btn primary" data-a="adn">Tambah perubahan</button></div>
+ ${tip('Unamendable provision = ketentuan yang <b>tidak dapat diamandemen</b>, yaitu bentuk NKRI.')}`},
+{t:'Lembaga negara',s:'Setelah amandemen',v:()=>`
+ ${h4('Shift of legislative power · Pasal 20 Ayat (1)')}
+ <div class="shift"><div class="p" style="background:var(--sf2);border:1px solid var(--ln)">Presiden<br><small class="hint">sebelum amandemen</small></div><div class="a"></div><div class="p" style="background:var(--red);color:#fff">DPR<br><small style="color:#ffe4e8">memegang kekuasaan membentuk UU</small></div></div>
+ <p class="hint" style="margin-top:8px">Presiden tetap ikut membahas RUU bersama DPR.</p>
+ ${h4('Ketuk lembaganya')}
+ <div class="lb">${Object.keys(LB).map(k=>`<button class="lbc ${k===S.sel.lb?'on':''}" data-a="lb" data-k="${k}"><div class="n">${k}</div><div class="s">${LB[k][0]}</div></button>`).join('')}</div>
+ <div id="lbd">${lbDetail()}</div>
+ ${h4('Siapa yang berwenang?')}
+ <div class="sg">${LBQ.map((c,i)=>{const a=S.tebak['l'+i];return `<div class="sg-r" style="display:block"><p style="margin-bottom:8px">${c[0]}</p><div class="chips">${['MK','MA','DPD','BPK'].map(k=>`<button class="chip ${a===undefined?'':(k===c[1]?'ok':(a===k?'no':''))}" data-a="lbq" data-i="${i}" data-k="${k}" style="min-height:40px">${k}</button>`).join('')}</div></div>`}).join('')}</div>
+ ${tip('<b>MK</b> menguji UU terhadap UUD. <b>MA</b> menguji peraturan di bawah UU terhadap UU.')}`},
+{t:'Kedaulatan rakyat',s:'Pasal 1 Ayat (2) & (3)',v:()=>`
+ ${p('Kedaulatan = kekuasaan tertinggi. Bandingkan bagannya sebelum dan sesudah amandemen.')}
+ <div class="seg" style="margin-bottom:12px"><button data-a="kdm" data-v="before" class="${S.sel.kdm==='before'?'on':''}">Sebelum</button><button data-a="kdm" data-v="after" class="${S.sel.kdm==='after'?'on':''}">Sesudah amandemen</button></div>
+ <div id="kdg">${kdmDiagram()}</div>
+ ${h4('Checks and balances')}
+ ${p('Mekanisme saling mengawasi dan mengimbangi antarlembaga, supaya tidak ada lembaga yang kekuasaannya terlalu besar.')}
+ <div class="chips"><span class="chip">DPR mengawasi pemerintah</span><span class="chip">MK menguji UU</span><span class="chip">Presiden &amp; DPR bahas RUU bersama</span><span class="chip">BPK periksa keuangan negara</span></div>
+ ${h4('Negara hukum · Pasal 1 Ayat (3)')}
+ <div class="g2"><div class="box"><h5>Ciri negara hukum</h5><ul><li>Supremasi hukum</li><li>Persamaan di hadapan hukum</li><li>Perlindungan HAM</li><li>Peradilan independen</li><li>Pembatasan kekuasaan pemerintah</li></ul></div><div class="box red"><h5>Kasus</h5><p>Pejabat melanggar hukum tapi minta tidak diproses karena jabatannya tinggi. Ini <b>bertentangan</b> dengan negara hukum: semua orang sama di hadapan hukum.</p></div></div>`},
+{t:'Indikator demokrasi',s:'Affan Gaffar',v:()=>`
+ ${p('Lima indikator untuk menilai apakah sebuah negara menjalankan demokrasi. Ketuk tiap kartu untuk lihat contohnya.')}
+ <div class="rv">${AG.map((x,i)=>`<button class="rc ${S.rv.has('a'+i)?'on':''}" data-a="rv" data-k="a${i}"><span class="q">${i+1}. ${x[0]}</span><span class="a">${S.rv.has('a'+i)?x[1]+' Contoh: '+x[2]:'Ketuk untuk lihat'}</span></button>`).join('')}</div>
+ ${tip('Hafalan: <b>akuntabilitas, rotasi kekuasaan, rekrutmen politik terbuka, pemilu, pemenuhan hak dasar</b>.')}`},
+{t:'10 pilar demokrasi',s:'Ahmad Sanusi',v:()=>`
+ ${p('Demokrasi Pancasila ditopang sepuluh pilar. Ketuk tiang atau namanya. Pilar emas (rule of law) sering keluar di soal.')}
+ ${pillars()}
+ <div class="pl-list">${PIL.map((x,i)=>`<button class="${i===S.sel.pil?'on':''} ${i===3?'rol':''}" data-a="pil" data-i="${i}">${i+1}. Demokrasi ${x.charAt(0).toLowerCase()+x.slice(1)}</button>`).join('')}</div>
+ <div class="detail" style="background:var(--gbg);border-color:transparent"><b style="color:var(--gold)">Rule of law</b> = supremasi hukum. Demokrasi berjalan berdasarkan hukum, bukan kehendak pribadi pemimpin. Pemerintah tidak sewenang-wenang, pejabat tunduk pada hukum, warga dapat perlindungan hukum. Keputusan mayoritas pun tetap harus menghormati hukum dan hak minoritas.</div>`},
+{t:'Musyawarah vs mayorokrasi',s:'Sila keempat',v:()=>`
+ ${p('Kelas berisi 30 siswa: 25 memilih satu keputusan, 5 lainnya dirugikan. Bandingkan dua cara memutuskan.')}
+ <div class="seg" style="margin-bottom:14px"><button data-a="mm" data-v="may" class="${S.sel.mm==='may'?'on':''}">Mayorokrasi</button><button data-a="mm" data-v="mus" class="${S.sel.mm==='mus'?'on':''}">Musyawarah mufakat</button></div>
+ <div class="dots ${S.sel.mm}" id="dots">${Array.from({length:30},(_,i)=>`<span class="dot ${i>=25?'m':''}"></span>`).join('')}</div>
+ <div id="mmd">${mmDetail()}</div>
+ ${h4('Prinsip musyawarah')}
+ <div class="chips">${['Utamakan kepentingan bersama','Hargai pendapat orang lain','Tidak memaksakan kehendak','Utamakan dialog','Terima keputusan bersama'].map(x=>`<span class="chip">${x}</span>`).join('')}</div>
+ ${tip('Mayoritas tidak selalu benar. Keputusan demokratis tetap harus menghargai hak minoritas.')}`},
+{t:'Jabatan presiden & wapres',s:'Pasal 7 & Pasal 8',v:()=>`
+ ${h4('Kalau wakil presiden kosong · Pasal 8')}
+ <div class="flow"><div class="fn">Wapres berhenti / diberhentikan / tidak dapat bertugas</div><span class="ar">→</span><div class="fn">Presiden usulkan <b>2 calon</b></div><span class="ar">→</span><div class="fn">MPR memilih<small>paling lambat 60 hari</small></div></div>
+ ${h4('Batas masa jabatan · Pasal 7')}
+ <div class="per"><div class="a">Periode 1<br><small>5 tahun</small></div><div class="a">Periode 2<br><small>5 tahun</small></div><div class="x">Periode 3<br><small>tidak boleh</small></div></div>
+ <div class="g2" style="margin-top:14px"><div class="box"><h5>Setelah amandemen</h5><ul><li>Masa jabatan 5 tahun</li><li>Hanya bisa dipilih kembali satu kali</li><li>Presiden tidak dapat membubarkan DPR</li><li>Pemberhentian lewat mekanisme konstitusional</li></ul></div><div class="box red"><h5>Contoh</h5><p>Wapres mundur di tengah masa jabatan. MPR memilih penggantinya dari dua calon yang diajukan Presiden.</p></div></div>`},
+{t:'Kebebasan berpendapat',s:'Hak & batasnya',v:()=>`
+ ${p('Kebebasan berpendapat dijamin, tapi tidak mutlak. Lihat timbangannya:')}
+ <div class="bal"><div class="box"><span class="badge" style="background:var(--okbg);color:var(--ok)">Hak</span>${PASAL.slice(0,3).map(x=>`<p style="margin-top:8px"><b>${x[0]}</b><br>${x[1]}</p>`).join('')}</div><div class="box red"><span class="badge">Batas</span><p style="margin-top:8px"><b>${PASAL[3][0]}</b><br>${PASAL[3][1]}</p><p style="margin-top:10px">Boleh mengkritik pemerintah, tapi tidak jadi alasan melanggar hukum atau merampas hak orang lain.</p></div></div>
+ ${h4('UU No. 14 Tahun 2008 · Keterbukaan Informasi Publik')}
+ <div class="g2"><div class="box"><h5>Tujuan</h5><ul><li>Transparansi pemerintah</li><li>Partisipasi masyarakat</li><li>Pengawasan publik</li><li>Pemerintahan akuntabel</li></ul></div><div class="box"><h5>Contoh</h5><p>Warga meminta informasi penggunaan anggaran pembangunan jalan kepada badan publik.</p></div></div>
+ ${tip('Kritik yang disertai data dan bahasa santun = <b>partisipasi demokratis yang bertanggung jawab</b>.')}`},
+{t:'Demokrasi digital',s:'Saring sebelum sharing',v:()=>`
+ ${p('Kamu dapat berita viral di grup kelas. Centang semua langkah pemeriksaan dulu, baru tombol bagikan aktif.')}
+ <div class="ck">${CEK.map((x,i)=>`<button class="${S.ck.has(i)?'on':''}" data-a="ck" data-i="${i}"><span class="bx">${S.ck.has(i)?'✓':''}</span>${x}</button>`).join('')}</div>
+ <div class="share"><button class="btn primary" id="shareBtn" data-a="share" ${S.ck.size<CEK.length?'disabled':''}>Bagikan</button><span class="hint" id="shareT">${S.ck.size}/${CEK.length} langkah dicek</span></div>
+ ${h4('Kelebihan & kelemahan partisipasi digital')}
+ <div class="g2"><div class="box" style="background:var(--okbg);border-color:transparent"><h5>Kelebihan</h5><ul><li>Informasi lebih mudah didapat</li><li>Aspirasi tersampaikan cepat</li><li>Partisipasi publik lebih luas</li><li>Pemerintah dapat masukan langsung</li></ul></div><div class="box red"><h5>Kelemahan</h5><ul><li>Penyebaran hoaks</li><li>Manipulasi opini publik</li><li>Polarisasi masyarakat</li><li>Tidak semua punya akses internet</li><li>Diskusi bisa jadi konflik</li></ul></div></div>
+ ${h4('Etika')}
+ <div class="chips">${['Hargai pendapat orang lain','Tidak merundung','Tidak sebar hoaks','Tidak memanipulasi informasi','Kritik dengan alasan jelas'].map(x=>`<span class="chip">${x}</span>`).join('')}</div>`},
+{t:'Indeks Demokrasi EIU',s:'Flawed democracy',v:()=>`
+ ${p('EIU (Economist Intelligence Unit) menerbitkan <b>Democracy Index</b> untuk menilai kualitas demokrasi tiap negara, skor 0 sampai 10.')}
+ <div class="gauge"><div class="gm" style="left:70%"><span>Indonesia · EIU 2022</span><i></i></div><div class="gb"><i></i><i></i><i></i><i></i></div><div class="gl"><span>Authoritarian<br>0–4,00</span><span>Hybrid<br>4,01–6,00</span><span>Flawed<br>6,01–8,00</span><span>Full<br>8,01–10</span></div></div>
+ ${h4('Lima aspek penilaian')}
+ <div class="chips">${['Electoral process & pluralism','Functioning of government','Political participation','Political culture','Civil liberties'].map(x=>`<span class="chip">${x}</span>`).join('')}</div>
+ <div class="box red" style="margin-top:14px"><h5>Flawed democracy artinya?</h5><p>Bukan berarti Indonesia tidak demokratis. Pemilu sudah jalan dan ada kebebasan politik, tapi masih ada kekurangan, misalnya tata kelola pemerintahan, partisipasi politik, budaya politik, dan perlindungan kebebasan sipil.</p></div>`},
+{t:'Bernalar kritis',s:'4 alur Pelajar Pancasila',v:()=>`
+ ${p('Kasus: kamu menemukan berita viral yang menuduh seorang pejabat korupsi. Tekan tombolnya untuk jalan dari langkah ke langkah.')}
+ <div class="bn4" id="bn4">${bnHtml()}</div>
+ <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" data-a="bn">Langkah berikutnya</button><button class="btn" data-a="bnr">Ulang</button></div>
+ ${tip('Urutannya: <b>memperoleh informasi → menganalisis → merefleksi → mengambil keputusan</b>.')}`}
+];
+const BAB={b1:B1,b2:B2};
+
+function kdDetail(){const k=KD[S.sel.kd];return `<div class="detail"><b>${k[0]}</b> · ${k[1]}<br><span class="hint">Contoh: ${k[2]}</span></div>`}
+function silaDetail(){const i=S.sel.sila;const before=SILA_S.slice(0,i).map((x,j)=>'sila '+(j+1)).join(', '),after=SILA_S.slice(i+1).map((x,j)=>'sila '+(i+j+2)).join(', ');
+ return `<div class="detail"><b>Sila ${i+1} · ${SILA[i]}</b><br>${i===0?'Jadi dasar yang <b>menjiwai seluruh sila lainnya</b>.':'Dijiwai oleh '+before+'.'}${after?(i===0?'':' Ikut menjiwai '+after+'.'):' Mencerminkan nilai seluruh sila sebelumnya.'}</div>`}
+function pyramid(){const W=440,H=300,lh=54,g=4;let out='';for(let i=0;i<5;i++){const yb=H-i*(lh+g),yt=yb-lh,w0=W-i*70,w1=W-(i+1)*70+((i===4)?40:0),x0=(W-w0)/2,x1=(W-w1)/2;const on=i===S.sel.sila;out+=`<g data-a="sila" data-i="${i}" role="button" tabindex="0" aria-label="Sila ${i+1}"><polygon points="${x0},${yb} ${x0+w0},${yb} ${x1+w1},${yt} ${x1},${yt}" fill="${on?'var(--red)':['#f9d5da','#f6c2c9','#f2aeb8','#ee9aa6','#ea8795'][i]}" stroke="var(--sf)" stroke-width="2"/><text x="${W/2}" y="${yt+lh/2+5}" text-anchor="middle" font-size="14" fill="${on?'#fff':'#5a0d18'}">${i+1} · ${SILA_S[i]}</text></g>`}
+ return `<svg class="pyr" id="pyr" viewBox="0 0 ${W} ${H+4}" role="img" aria-label="Piramida sila Pancasila">${out}</svg>`}
+function csDetail(){const c=CONST[S.sel.cs];return `<div class="detail"><b>${c.n} (${c.y})</b> · Bentuk negara: <b>${c.b}</b> · Sistem: <b>${c.s}</b><br>${c.d}</div>`}
+function lbDetail(){const l=LB[S.sel.lb];return `<div class="detail"><b>${S.sel.lb} · ${l[0]}</b><br>${l[1]}</div>`}
+function kdmDiagram(){if(S.sel.kdm==='before')return `<div class="kd anim"><div class="n">Rakyat</div><div class="dn"></div><div class="n top">MPR · lembaga tertinggi negara</div><div class="eq">"dilakukan sepenuhnya oleh MPR"</div><div class="dn"></div><div class="row">${['Presiden','DPR','DPA','BPK','MA'].map(x=>`<span class="n">${x}</span>`).join('')}</div><div class="eq">Lembaga lain berada di bawah MPR</div></div>`;
+ return `<div class="kd anim"><div class="n">Rakyat</div><div class="dn"></div><div class="n uud">Dilaksanakan menurut UUD</div><div class="dn"></div><div class="row">${['MPR','DPR','DPD','Presiden','MK','MA','BPK'].map(x=>`<span class="n">${x}</span>`).join('')}</div><div class="eq">Lembaga sejajar, saling mengawasi (checks and balances)</div></div>`}
+function pillars(){const W=560,H=250;let c='';for(let i=0;i<10;i++){const x=28+i*52,on=i===S.sel.pil,rol=i===3;c+=`<g data-a="pil" data-i="${i}" role="button" aria-label="Pilar ${i+1}"><rect x="${x}" y="72" width="36" height="140" rx="4" fill="${on?'var(--red)':rol?'#e6b84a':'#f2c9cf'}"/><rect x="${x-4}" y="64" width="44" height="10" rx="3" fill="${on?'var(--red)':rol?'#c99a2e':'#e9aab3'}"/><text x="${x+18}" y="148" text-anchor="middle" font-size="15" fill="${on?'#fff':'#5a0d18'}">${i+1}</text></g>`}
+ return `<svg class="pil" viewBox="0 0 ${W} ${H}" role="img" aria-label="Sepuluh pilar demokrasi Pancasila"><polygon points="20,62 ${W/2},8 ${W-20},62" fill="var(--red)"/><text x="${W/2}" y="50" text-anchor="middle" font-size="15" fill="#fff">Demokrasi Pancasila</text>${c}<rect x="14" y="214" width="${W-28}" height="14" rx="4" fill="#e9aab3"/><rect x="4" y="230" width="${W-8}" height="14" rx="4" fill="#d98593"/></svg>
+ <div class="detail" id="pild" style="text-align:center"><b>Pilar ${S.sel.pil+1}</b> · Demokrasi ${PIL[S.sel.pil].charAt(0).toLowerCase()+PIL[S.sel.pil].slice(1)}</div>`}
+function mmDetail(){return S.sel.mm==='may'?`<div class="res no">Mayorokrasi: 25 siswa memutuskan tanpa memberi kesempatan 5 siswa lain bicara. Mayoritas mendominasi dan mengabaikan hak minoritas. Ini tidak dibenarkan dalam demokrasi Pancasila.</div>`:`<div class="res ok">Musyawarah mufakat: semua 30 siswa didengar, keputusan diambil bersama lewat diskusi. Ini demokrasi konsensus, sesuai sila keempat.</div>`}
+function bnHtml(){return BN.map((b,i)=>`<div class="bnn ${i<=S.sel.bn?'on':''} ${i===S.sel.bn?'cur':''}"><div class="k">${i+1}</div><h5>${b[0]}</h5><p>${b[1]}</p>${i<=S.sel.bn?`<p style="color:var(--red2);font-weight:600">${b[2]}</p>`:''}</div>`).join('')}
+function calc37(){const n=Math.max(3,S.sel.n|0),a=Math.ceil(n/3),b=Math.ceil(2*n/3),c=Math.floor(n/2)+1;const el=$('#p37');if(!el)return;
+ el.innerHTML=[['Pengusul minimal (1/3)',a,`1/3 × ${n} = ${fmt(n/3)}${n%3?' → dibulatkan ke atas':''}`,'var(--gold)'],['Hadir minimal / kuorum (2/3)',b,`2/3 × ${n} = ${fmt(2*n/3)}${(2*n)%3?' → dibulatkan ke atas':''}`,'var(--red)'],['Setuju minimal (50% + 1)',c,`${n%2?`setengah dari ${n} = ${fmt(n/2)}, lebih dari setengah = ${c}`:`50% × ${n} + 1 = ${n/2} + 1`}`,'var(--ok)']].map(r=>`<div class="br"><div class="t"><span>${r[0]}</span><span>${r[1]} orang</span></div><div class="tr"><i style="width:${r[1]/n*100}%;background:${r[3]}"></i></div><div class="f">${r[2]}</div></div>`).join('');
+ $('#nBig').textContent=n}
+function fmt(x){return Number.isInteger(x)?String(x):x.toFixed(2).replace('.',',')}
+
+/* ---------- tutor ---------- */
+function shell(b){return `<div class="tutor card"><aside class="t-side"><div class="ts-h">Alur materi</div><div class="steps" id="nav-${b}"></div></aside><div class="t-main"><div class="tm-top"><div><div class="tm-k" id="k-${b}"></div><h2 class="tm-title" id="ti-${b}"></h2></div><span class="badge" id="c-${b}"></span></div><div class="tm-prog"><i id="pr-${b}"></i></div><div class="tm-body" id="bd-${b}"></div><div class="tm-foot"><button class="btn" data-a="prev" data-b="${b}" id="pv-${b}">← Sebelumnya</button><span class="count" id="ct-${b}"></span><button class="btn primary" data-a="next" data-b="${b}" id="nx-${b}">Lanjut →</button></div></div></div>`}
+function renderStep(b,anim){const L=BAB[b],i=S.step[b],st=L[i];
+ S.done.add(b+':'+i);save();
+ $('#k-'+b).textContent='Langkah '+(i+1);$('#ti-'+b).textContent=st.t;$('#c-'+b).textContent=st.s;
+ $('#pr-'+b).style.width=((i+1)/L.length*100)+'%';$('#ct-'+b).textContent=`${i+1} dari ${L.length}`;
+ $('#pv-'+b).disabled=i===0;
+ $('#nx-'+b).innerHTML=i<L.length-1?'Lanjut →':(b==='b1'?'Lanjut ke Bab 2 →':'Mulai latihan →');
+ const bd=$('#bd-'+b);bd.innerHTML=st.v();if(st.init)st.init();
+ if(anim){bd.classList.remove('sw');void bd.offsetWidth;bd.classList.add('sw')}
+ const nav=$('#nav-'+b);nav.innerHTML=L.map((x,j)=>`<button class="sn ${j===i?'cur':S.done.has(b+':'+j)?'done':''}" data-a="go" data-b="${b}" data-i="${j}"><span class="d">${S.done.has(b+':'+j)&&j!==i?'✓':j+1}</span><span>${x.t}</span></button>`).join('');
+ const cur=$('.sn.cur',nav);if(cur&&nav.scrollWidth>nav.clientWidth)nav.scrollTo({left:cur.offsetLeft-nav.clientWidth/2+cur.offsetWidth/2,behavior:'smooth'});
+ renderHome()}
+function goStep(b,i,scroll){const L=BAB[b];i=Math.max(0,Math.min(L.length-1,i));if(i===S.step[b])return;S.step[b]=i;renderStep(b,true);SFX.step();
+ if(scroll){const t=$('#t-'+b).getBoundingClientRect().top+scrollY-$('#top').offsetHeight-10;if(scrollY>t)scrollTo({top:t,behavior:'smooth'})}}
+
+/* ---------- soal ---------- */
+const SE=['Pernyataan dan sebab benar serta berhubungan','Pernyataan dan sebab benar tetapi tidak berhubungan','Pernyataan benar dan sebab salah','Pernyataan salah dan sebab benar','Pernyataan dan sebab salah'];
+const Q=[
+['Mengingat','Sidang pertama BPUPKI yang membahas dasar negara berlangsung pada 29 Mei sampai 1 Juni 1945. Tokoh yang menyampaikan pidato pada 1 Juni 1945 dan memperkenalkan istilah Pancasila adalah ....',['Mohammad Yamin','Soepomo','Soekarno','Mohammad Hatta','Ahmad Soebardjo'],2,'Soekarno berpidato 1 Juni 1945 dan memperkenalkan istilah Pancasila. Yamin 29 Mei, Soepomo 31 Mei.',['b1',0]],
+['Mengingat','Pasangan tokoh dan gagasan yang tepat berdasarkan sidang pertama BPUPKI adalah ....',['Mohammad Yamin, 31 Mei 1945','Soepomo, 29 Mei 1945','Soekarno, 1 Juni 1945','Mohammad Hatta, 1 Juni 1945','Ahmad Soebardjo, 29 Mei 1945'],2,'Pasangan yang benar: Yamin 29 Mei, Soepomo 31 Mei, Soekarno 1 Juni. Hatta dan Soebardjo tidak menyampaikan gagasan dasar negara di tanggal-tanggal itu.',['b1',0]],
+['Analisis','Panitia Sembilan menghasilkan Piagam Jakarta pada 22 Juni 1945. Perubahan rumusan sila pertama pada 18 Agustus 1945 terutama menunjukkan bahwa para pendiri bangsa ....',['mengutamakan kepentingan satu kelompok','menghapus nilai ketuhanan dari dasar negara','mengutamakan persatuan dengan mengakomodasi keberagaman','mengganti dasar negara menjadi sekuler','menyerahkan perumusan dasar negara kepada Jepang'],2,'Perubahan dilakukan untuk menjaga persatuan dan mengakomodasi keberagaman. Nilai ketuhanan tetap ada ("Ketuhanan Yang Maha Esa"), jadi bukan dihapus dan bukan sekuler.',['b1',0]],
+['Mengingat','Lembaga yang mengesahkan UUD 1945 dan menetapkan Soekarno serta Mohammad Hatta sebagai Presiden dan Wakil Presiden pada 18 Agustus 1945 adalah ....',['BPUPKI','PPKI','Panitia Sembilan','KNIP','Konstituante'],1,'PPKI bersidang 18 Agustus 1945: mengesahkan UUD 1945 dan memilih Soekarno-Hatta. BPUPKI merumuskan, Panitia Sembilan membuat Piagam Jakarta.',['b1',0]],
+['Literasi','Dalam pidatonya, Soekarno menawarkan Trisila dan Ekasila sebagai penyederhanaan lima prinsip. Ekasila yang dimaksud adalah ....',['Persatuan','Musyawarah','Keadilan sosial','Gotong royong','Ketuhanan'],3,'Ekasila = gotong royong. Trisila = sosio-nasionalisme, sosio-demokrasi, ketuhanan.',['b1',0]],
+['Analisis','Sebuah sekolah memiliki siswa dari berbagai suku, agama, dan budaya. Sekolah menetapkan Pancasila sebagai titik temu agar semua kelompok dapat hidup bersama. Fungsi Pancasila yang paling sesuai dengan ilustrasi tersebut adalah ....',['Leitstar dinamis','Meja statis','Konstitusi tertulis','Ideologi tertutup','Sistem ekonomi'],1,'Kata kuncinya "titik temu" keberagaman, itu meja statis. Leitstar dinamis soal arah dan tujuan.',['b1',1]],
+['Mengingat','Istilah philosophische grondslag dalam konteks perumusan Pancasila merujuk pada Pancasila sebagai ....',['pandangan hidup pribadi','dasar filsafat negara','aturan teknis pemerintahan','sistem pemilihan umum','program pembangunan'],1,'Philosophische grondslag = dasar filsafat negara. Jangan ketuker dengan weltanschauung (pandangan hidup bangsa).',['b1',1]],
+['Analisis','Pemerintah menyusun kebijakan pendidikan dengan berpedoman pada nilai kemanusiaan, persatuan, dan keadilan. Hal ini menunjukkan Pancasila berfungsi sebagai ....',['pandangan hidup dan pedoman penyelenggaraan negara','alat untuk menyeragamkan seluruh budaya','pengganti seluruh peraturan perundang-undangan','dasar bagi kekuasaan tanpa batas','ideologi yang nilainya dapat dihapus'],0,'Kebijakan yang berpedoman pada nilai Pancasila menunjukkan Pancasila sebagai pandangan hidup dan pedoman penyelenggaraan negara. Opsi lain bertentangan dengan sifat Pancasila.',['b1',1]],
+['Berpikir kritis','Pernyataan yang paling tepat mengenai hubungan hierarkis-piramidal antarsila Pancasila adalah ....',['Setiap sila berdiri sendiri dan tidak berhubungan','Sila kelima menjadi satu-satunya dasar sila lain','Sila pertama menjiwai sila-sila lainnya sebagai satu kesatuan','Sila kedua hanya berlaku dalam hubungan pribadi','Urutan sila dapat diubah sesuai kebutuhan'],2,'Hierarkis-piramidal: sila-sila bertingkat dan saling menjiwai, dengan sila pertama menjiwai sila lainnya. Urutannya tidak bisa diubah.',['b1',2]],
+['Sebab-akibat','<span class="se"><b>Pernyataan:</b> Sila pertama Pancasila menjiwai pelaksanaan sila-sila lainnya.</span><span class="se"><b>Sebab:</b> Nilai ketuhanan menjadi landasan moral dan spiritual dalam kehidupan bermasyarakat dan bernegara.</span>',SE,0,'Keduanya benar, dan sebab menjelaskan pernyataan: sila 1 menjiwai sila lain karena nilai ketuhanan jadi landasan moral dan spiritual (pemikiran Hatta).',['b1',2]],
+['Analisis','Indonesia menjamin penduduk untuk memeluk agama dan beribadat menurut agama serta kepercayaannya. Pada saat yang sama, negara tidak menetapkan satu agama sebagai satu-satunya dasar penyelenggaraan negara. Konsep yang paling tepat adalah ....',['negara agama','negara sekuler','negara berketuhanan','negara tanpa ideologi','negara federal'],2,'Menjamin kebebasan beragama tapi tidak menjadikan satu agama sebagai dasar negara = negara berketuhanan. Bukan negara agama, bukan sekuler.',['b1',3]],
+['Mengingat','Ketentuan UUD 1945 yang menyatakan bahwa negara berdasar atas Ketuhanan Yang Maha Esa terdapat dalam ....',['Pasal 27 Ayat (1)','Pasal 28F','Pasal 29 Ayat (1)','Pasal 30 Ayat (1)','Pasal 33 Ayat (1)'],2,'Pasal 29 Ayat (1): negara berdasar atas Ketuhanan Yang Maha Esa. Ayat (2) soal jaminan kebebasan beragama.',['b1',3]],
+['Literasi','Relawan membantu warga terdampak banjir tanpa membedakan agama, suku, atau latar belakang. Nilai Pancasila yang paling jelas tampak dalam tindakan tersebut adalah ....',['hanya sila pertama','hanya sila ketiga','sila kedua dan semangat persatuan','hanya sila keempat','hanya sila kelima'],2,'Menolong tanpa diskriminasi = menghargai martabat manusia (sila 2) sekaligus memperkuat persatuan. Opsi berawalan "hanya" terlalu sempit.',['b1',4]],
+['Mengingat','Secara etimologis, kata ideologi berasal dari idea/ideos dan logos. Makna yang paling tepat adalah ....',['aturan dan hukuman','gagasan atau cita-cita dan ilmu/pemikiran','kekuasaan dan wilayah','negara dan rakyat','tradisi dan kebiasaan'],1,'Idea/ideos = gagasan, cita-cita. Logos = ilmu, pemikiran.',['b1',5]],
+['Analisis','Dalam suatu negara, individu diberi ruang luas untuk menyampaikan pendapat dan pemerintah dibatasi agar tidak terlalu jauh mencampuri kebebasan pribadi. Ciri ideologi yang paling dekat dengan gambaran tersebut adalah ....',['fasisme','sosialisme','liberalisme','komunalisme','feodalisme'],2,'Kebebasan individu luas dan campur tangan pemerintah dibatasi adalah ciri liberalisme.',['b1',6]],
+['Analisis','Pemerintah memperkuat layanan publik dan mengelola sektor penting untuk mengurangi kesenjangan sosial. Kebijakan tersebut paling dekat dengan penekanan ideologi ....',['sosialisme','fasisme','liberalisme klasik','anarkisme','individualisme mutlak'],0,'Negara berperan besar untuk mengurangi kesenjangan dan mewujudkan kesetaraan: sosialisme.',['b1',6]],
+['Berpikir kritis','Sebuah pemerintahan melarang oposisi, memusatkan kekuasaan pada pemimpin, dan membatasi kebebasan politik. Ciri tersebut paling sesuai dengan ....',['liberalisme','fasisme','demokrasi konsensus','Pancasila sebagai ideologi terbuka','kapitalisme pasar'],1,'Otoriter, menolak oposisi, kekuasaan terpusat pada pemimpin: fasisme.',['b1',6]],
+['Analisis','Perusahaan swasta memiliki alat produksi, bersaing di pasar, dan berorientasi memperoleh keuntungan. Sistem ekonomi yang paling sesuai dengan ilustrasi tersebut adalah ....',['kapitalisme','fasisme','sosialisme','teokrasi','demokrasi konsensus'],0,'Kepemilikan pribadi alat produksi, persaingan pasar, dan motif keuntungan adalah ciri kapitalisme.',['b1',6]],
+['Sebab-akibat','<span class="se"><b>Pernyataan:</b> Liberalisme dan kapitalisme memiliki pengertian yang sama.</span><span class="se"><b>Sebab:</b> Liberalisme menekankan kebebasan individu, sedangkan kapitalisme menekankan kepemilikan pribadi dan mekanisme pasar dalam kegiatan ekonomi.</span>',SE,3,'Pernyataan salah: keduanya berkaitan tapi tidak sama. Sebabnya benar, justru menjelaskan perbedaannya.',['b1',6]],
+['Mengingat','Pancasila disebut ideologi terbuka karena ....',['nilai dasarnya dapat diganti setiap pergantian pemerintahan','seluruh nilai dan penerapannya tidak boleh berkembang','nilai dasarnya tetap, sedangkan penjabaran dan penerapannya dapat menyesuaikan perkembangan zaman','Pancasila hanya berlaku pada masa kemerdekaan','Pancasila menerima semua ideologi tanpa batas'],2,'Ideologi terbuka: nilai dasar tetap, penjabaran dan penerapannya menyesuaikan zaman.',['b1',7]],
+['Literasi','Pemerintah membuat aturan baru untuk melindungi data pribadi di ruang digital. Aturan tersebut disusun dengan tetap berpedoman pada nilai kemanusiaan dan keadilan. Contoh ini menunjukkan hubungan ....',['nilai praksis yang bertentangan dengan nilai dasar','nilai instrumental yang menjabarkan nilai dasar sesuai perkembangan zaman','penghapusan nilai dasar Pancasila','perubahan Pancasila menjadi ideologi tertutup','pemisahan hukum dari Pancasila'],1,'Aturan atau kebijakan = nilai instrumental. Di sini aturan baru menjabarkan nilai dasar sesuai perkembangan teknologi.',['b1',7]],
+['Mengingat','Tiga dimensi ideologi terbuka yang umum dipelajari adalah ....',['politik, ekonomi, dan budaya','realitas, idealisme, dan fleksibilitas','kekuasaan, hukum, dan wilayah','individu, kelompok, dan negara','dasar, sejarah, dan geografi'],1,'Tiga dimensi: realitas, idealisme, fleksibilitas (pengembangan).',['b1',7]],
+['Analisis','Seorang pengguna media sosial mengunggah komentar yang menghina kelompok berbeda keyakinan, lalu berdalih bahwa semua pendapat bebas disampaikan. Sikap yang paling sesuai dengan Pancasila adalah ....',['membenarkan komentar karena kebebasan tidak terbatas','membalas dengan penghinaan yang sama','mendorong dialog yang menghormati martabat manusia dan aturan hukum','melarang semua orang menggunakan media sosial','mengabaikan seluruh konflik'],2,'Kebebasan berpendapat ada batasnya. Sikap sesuai Pancasila: dialog yang menghormati martabat manusia dan aturan hukum.',['b1',8]],
+['Sebab-akibat','<span class="se"><b>Pernyataan:</b> Nilai praksis Pancasila dapat terlihat dalam perilaku sehari-hari warga negara.</span><span class="se"><b>Sebab:</b> Nilai praksis merupakan pelaksanaan nyata nilai Pancasila dalam kehidupan.</span>',SE,0,'Keduanya benar dan berhubungan: nilai praksis memang pelaksanaan nyata, makanya terlihat di perilaku sehari-hari.',['b1',7]],
+['Mengingat','Konstitusi RIS mulai berlaku pada 27 Desember 1949 setelah rangkaian perundingan yang menghasilkan pengakuan kedaulatan. Konferensi yang berkaitan dengan pembentukan RIS adalah ....',['Konferensi Asia Afrika','Konferensi Meja Bundar','Konferensi Nonblok','Konferensi Colombo','Konferensi Jenewa'],1,'KMB di Den Haag menghasilkan pengakuan kedaulatan dan berlakunya Konstitusi RIS.',['b2',0]],
+['Mengingat','Urutan konstitusi Indonesia yang tepat sejak kemerdekaan hingga kembali menggunakan UUD 1945 pada 1959 adalah ....',['UUDS 1950, UUD 1945, RIS, UUD 1945','UUD 1945, Konstitusi RIS, UUDS 1950, UUD 1945','Konstitusi RIS, UUD 1945, UUDS 1950, UUD 1945','UUD 1945, UUDS 1950, Konstitusi RIS, UUD 1945','UUD 1945, Konstitusi RIS, UUD 1945, UUDS 1950'],1,'UUD 1945 (1945–49) → Konstitusi RIS (1949–50) → UUDS 1950 (1950–59) → UUD 1945 (sejak Dekrit 1959).',['b2',0]],
+['Analisis','Pada masa berlakunya UUDS 1950, kabinet bertanggung jawab kepada parlemen dan terjadi pergantian kabinet dalam waktu relatif singkat. Sistem pemerintahan yang digunakan saat itu adalah ....',['presidensial','parlementer','monarki absolut','federal presidensial','direktorial'],1,'Kabinet bertanggung jawab kepada parlemen = sistem parlementer.',['b2',0]],
+['Mengingat','Salah satu isi Dekrit Presiden 5 Juli 1959 adalah ....',['membubarkan DPR hasil pemilu','menetapkan berlakunya kembali UUD 1945','mengubah Indonesia menjadi negara federal','membubarkan seluruh partai politik','menghapus Pancasila'],1,'Isi Dekrit: bubarkan Konstituante, UUD 1945 berlaku kembali, UUDS 1950 tidak berlaku, bentuk MPRS dan DPAS.',['b2',0]],
+['Sebab-akibat','<span class="se"><b>Pernyataan:</b> Presiden mengeluarkan Dekrit 5 Juli 1959 setelah Konstituante gagal menetapkan UUD baru.</span><span class="se"><b>Sebab:</b> Konstituante tidak berhasil mencapai kesepakatan untuk menetapkan konstitusi baru.</span>',SE,0,'Keduanya benar dan berhubungan: Konstituante gagal sepakat, makanya keluar Dekrit.',['b2',0]],
+['Mengingat','Amandemen UUD 1945 dilakukan sebanyak empat kali, yaitu pada tahun ....',['1998, 1999, 2000, 2001','1999, 2000, 2001, 2002','2000, 2001, 2002, 2003','1999, 2001, 2002, 2004','1997, 1998, 1999, 2000'],1,'Amandemen I–IV: 1999, 2000, 2001, 2002.',['b2',1]],
+['Mengingat','Menurut Pasal 37 UUD 1945, usul perubahan pasal-pasal UUD dapat diagendakan apabila diajukan sekurang-kurangnya oleh ....',['1/4 anggota DPR','1/3 anggota MPR','1/2 anggota MPR','2/3 anggota MPR','seluruh anggota DPD'],1,'Pengusul minimal 1/3 anggota MPR. 2/3 itu untuk kuorum kehadiran.',['b2',1]],
+['Analisis','Jumlah seluruh anggota MPR adalah 600 orang. Sidang perubahan UUD harus dihadiri sekurang-kurangnya dua pertiga anggota MPR. Jumlah minimal anggota yang harus hadir adalah ....',['200 orang','300 orang','360 orang','400 orang','450 orang'],3,'2/3 × 600 = 400 orang. Coba juga di kalkulator Pasal 37.',['b2',1]],
+['Analisis','Jumlah seluruh anggota MPR adalah 600 orang. Untuk menyetujui perubahan pasal-pasal UUD, persetujuan minimal adalah 50% ditambah satu dari seluruh anggota MPR. Jumlah minimal suara setuju adalah ....',['300 orang','301 orang','350 orang','400 orang','401 orang'],1,'50% × 600 = 300, ditambah 1 = 301 orang.',['b2',1]],
+['Mengingat','Salah satu kesepakatan dasar MPR dalam melakukan perubahan UUD 1945 adalah ....',['mengubah Pembukaan UUD 1945','mengubah bentuk NKRI menjadi federal','mempertahankan Pembukaan UUD 1945','menghapus sistem presidensial','mengganti Pancasila dengan ideologi lain'],2,'MPR sepakat tidak mengubah Pembukaan, mempertahankan NKRI, mempertegas presidensial, dan memakai teknik adendum.',['b2',2]],
+['Analisis','MPR mempertahankan naskah asli UUD 1945 dan menambahkan hasil perubahan sebagai bagian yang melekat pada naskah. Teknik perubahan ini disebut ....',['kodifikasi','adendum','ratifikasi','dekonsentrasi','yudisial review'],1,'Adendum: naskah asli tetap, perubahan ditambahkan sebagai bagian baru.',['b2',2]],
+['Berpikir kritis','Ketentuan bahwa bentuk Negara Kesatuan Republik Indonesia tidak dapat diubah merupakan contoh ....',['konvensi politik','unamendable provision','checks and balances','hak veto','kedaulatan eksternal'],1,'Ketentuan yang tidak dapat diamandemen disebut unamendable provision.',['b2',2]],
+['Mengingat','Setelah amandemen, Pasal 20 Ayat (1) UUD 1945 menyatakan bahwa kekuasaan membentuk undang-undang dipegang oleh ....',['Presiden','Mahkamah Agung','Dewan Perwakilan Rakyat','Mahkamah Konstitusi','DPD'],2,'Pasal 20 Ayat (1): DPR memegang kekuasaan membentuk UU. Ini shift of legislative power dari Presiden ke DPR.',['b2',3]],
+['Analisis','Sebuah undang-undang diduga bertentangan dengan UUD 1945. Lembaga yang berwenang menguji undang-undang terhadap UUD 1945 adalah ....',['Mahkamah Agung','Mahkamah Konstitusi','Badan Pemeriksa Keuangan','Komisi Yudisial','Dewan Perwakilan Daerah'],1,'Menguji UU terhadap UUD = MK. MA menguji peraturan di bawah UU terhadap UU.',['b2',3]],
+['Mengingat','Lembaga yang mewakili kepentingan daerah dan dapat mengajukan serta ikut membahas RUU tertentu terkait otonomi daerah adalah ....',['DPR','MPR','DPD','MK','BPK'],2,'DPD mewakili kepentingan daerah dan ikut membahas RUU terkait otonomi daerah.',['b2',3]],
+['Analisis','Sebelum amandemen, Pasal 1 Ayat (2) menyatakan kedaulatan rakyat dilaksanakan sepenuhnya oleh MPR. Setelah amandemen, kedaulatan dilaksanakan menurut UUD. Dampak penting perubahan tersebut adalah ....',['MPR menjadi satu-satunya pemegang seluruh kekuasaan negara','pelaksanaan kedaulatan dibatasi dan diatur konstitusi serta melibatkan mekanisme antarlembaga','rakyat kehilangan hak memilih pemimpin','Presiden tidak lagi menjalankan pemerintahan','DPR menjadi lembaga yang tidak dapat diawasi'],1,'Setelah amandemen, kedaulatan dijalankan menurut UUD dan dibagi ke beberapa lembaga yang saling mengawasi. MPR bukan lagi lembaga tertinggi.',['b2',4]],
+['Sebab-akibat','<span class="se"><b>Pernyataan:</b> Checks and balances bertujuan mencegah pemusatan kekuasaan pada satu lembaga negara.</span><span class="se"><b>Sebab:</b> Setiap lembaga negara memiliki kewenangan yang diatur konstitusi dan dapat saling mengawasi atau mengimbangi.</span>',SE,0,'Keduanya benar dan berhubungan: karena lembaga bisa saling mengawasi, kekuasaan tidak terpusat.',['b2',4]],
+['Mengingat','Pasal 1 Ayat (3) UUD 1945 menyatakan bahwa ....',['kedaulatan berada di tangan rakyat','Indonesia adalah negara hukum','Presiden memegang kekuasaan membentuk UU','MPR adalah lembaga tertinggi negara','setiap warga wajib menjadi anggota partai'],1,'Pasal 1 Ayat (3): Negara Indonesia adalah negara hukum. Ayat (2) itu soal kedaulatan rakyat.',['b2',4]],
+['Berpikir kritis','Keputusan mayoritas dalam demokrasi Pancasila seharusnya ....',['selalu diterima meskipun melanggar hak minoritas','mengabaikan hukum demi kecepatan','mempertimbangkan keadilan, musyawarah, dan hak semua pihak','ditentukan oleh kelompok paling kuat','tidak perlu dipertanggungjawabkan'],2,'Demokrasi Pancasila menolak mayorokrasi. Keputusan harus adil, lewat musyawarah, dan menghormati hak semua pihak.',['b2',7]],
+['Berpikir kritis','Seseorang mengkritik kebijakan pemerintah dengan menyertakan data dan bahasa yang santun. Tindakan tersebut merupakan ....',['penyalahgunaan kebebasan berpendapat','partisipasi demokratis yang bertanggung jawab','pelanggaran terhadap prinsip negara hukum','bentuk mayorokrasi','penolakan terhadap konstitusi'],1,'Kritik berdasar data dan santun adalah partisipasi demokratis yang bertanggung jawab, dijamin Pasal 28E Ayat (3).',['b2',9]],
+['Sebab-akibat','<span class="se"><b>Pernyataan:</b> Kebebasan berpendapat di Indonesia merupakan hak yang tidak memiliki batas sama sekali.</span><span class="se"><b>Sebab:</b> Pasal 28J Ayat (2) mengatur bahwa pelaksanaan hak dan kebebasan dapat dibatasi dengan undang-undang untuk menghormati hak orang lain serta menjaga nilai dan ketertiban dalam masyarakat demokratis.</span>',SE,3,'Pernyataan salah karena kebebasan berpendapat ada batasnya. Sebab benar: Pasal 28J Ayat (2) justru mengatur pembatasan itu.',['b2',9]]
+];
+const L5='ABCDE';
+function qList(){return Q.map((q,i)=>i).filter(i=>S.qf==='all'?true:S.qf==='1'?i<24:S.qf==='2'?i>=24:(S.ans[i]!==undefined&&S.ans[i]!==Q[i][3]))}
+function stats(){let ok=0,no=0;for(const k in S.ans){(S.ans[k]===Q[k][3])?ok++:no++}return{ok,no,bl:45-ok-no}}
+function renderQuiz(anim){const list=qList();const m=$('#qMain');
+ if(!list.length){m.innerHTML=`<div class="card empty">${S.qf==='no'?'Belum ada jawaban yang salah. Mantap, atau kamu belum mulai.':'Tidak ada soal.'}</div>`;renderGrid();return}
+ if(!list.includes(S.qi))S.qi=list[0];
+ const pos=list.indexOf(S.qi),i=S.qi,q=Q[i],a=S.ans[i],done=a!==undefined;
+ if(list.every(j=>S.ans[j]!==undefined)&&S.qf!=='no'&&S.fin){const st=list.filter(j=>S.ans[j]===Q[j][3]).length,pc=Math.round(st/list.length*100);
+  m.innerHTML=`<div class="card fin"><div class="hint" style="font-weight:700">Selesai!</div><div class="v">${pc}</div><p>${st} dari ${list.length} soal benar. ${pc>=85?'Keren, kamu udah siap ASAS.':pc>=65?'Lumayan! Cek lagi soal yang salah lewat filter "Yang salah".':'Santai, buka lagi materinya lewat tautan di pembahasan, lalu coba ulang.'}</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn primary" data-a="qf" data-f="no">Lihat yang salah</button><button class="btn" data-a="qback">Tinjau soal</button></div></div>`;renderGrid();return}
+ m.innerHTML=`<div class="card qcard ${anim?'tm-body sw':''}" style="min-height:0"><div class="qtop"><span class="qno">Soal ${i+1} · ${pos+1} dari ${list.length}</span><span class="badge ${q[0]==='Sebab-akibat'?'gold':''}">${q[0]}</span></div>
+  <div class="qq">${q[1]}</div>
+  <div class="opts ${done?'lock':''}">${q[2].map((o,j)=>`<button class="op ${done&&j===q[3]?'ok':''} ${done&&j===a&&a!==q[3]?'no':''}" data-a="ans" data-j="${j}"><span class="l">${L5[j]}</span><span>${o}</span></button>`).join('')}</div>
+  ${done?`<div class="why ${a===q[3]?'ok':'no'}"><h5>${a===q[3]?'Benar!':'Belum tepat, jawabannya '+L5[q[3]]}</h5><p>${q[4]}</p><a href="#${q[5][0]==='b1'?'bab1':'bab2'}" data-a="learn" data-b="${q[5][0]}" data-i="${q[5][1]}">Pelajari lagi: ${BAB[q[5][0]][q[5][1]].t} →</a></div>`:''}
+  <div class="qfoot"><button class="btn" data-a="qprev" ${pos===0?'disabled':''}>← Sebelumnya</button><button class="btn primary" data-a="qnext">${pos===list.length-1?'Lihat hasil':'Berikutnya →'}</button></div></div>`;
+ renderGrid()}
+function renderGrid(){const st=stats();$('#sc').textContent=st.ok;$('#nOk').textContent=st.ok;$('#nNo').textContent=st.no;$('#nBl').textContent=st.bl;
+ $('#sbOk').style.width=st.ok/45*100+'%';$('#sbNo').style.width=st.no/45*100+'%';
+ const list=qList();$('#grid').innerHTML=list.map(i=>{const a=S.ans[i];return `<button class="${a===undefined?'':a===Q[i][3]?'ok':'no'} ${i===S.qi?'cur':''}" data-a="qgo" data-i="${i}" aria-label="Soal ${i+1}">${i+1}</button>`}).join('');
+ $$('#qFilter button').forEach(b=>b.classList.toggle('on',b.dataset.f===S.qf));renderHome()}
+
+/* ---------- beranda ---------- */
+const HAF=[['1 Juni 1945','Hari Lahir Pancasila'],['22 Juni 1945','Piagam Jakarta'],['18 Agustus 1945','PPKI sahkan UUD 1945'],['5 Juli 1959','Dekrit Presiden'],['1999–2002','4 kali amandemen'],['1/3 · 2/3 · 50%+1','Pasal 37'],['Pasal 29 (1)','Ketuhanan Yang Maha Esa'],['Pasal 1 (3)','Negara hukum'],['Pasal 20 (1)','DPR bentuk UU'],['Pasal 24C','Wewenang MK'],['Pasal 28J (2)','Batas kebebasan'],['UU 14/2008','Keterbukaan informasi']];
+function renderHome(){const d1=[...S.done].filter(x=>x.startsWith('b1')).length,d2=[...S.done].filter(x=>x.startsWith('b2')).length,st=stats();
+ $('#heroDone').textContent=d1+d2;$('#kpiPct').textContent=Math.round((d1+d2)/22*100)+'%';
+ $('#pb1').style.width=d1/9*100+'%';$('#pb2').style.width=d2/13*100+'%';$('#pb3').style.width=(st.ok+st.no)/45*100+'%';
+ $('#heroScore').textContent=st.ok+st.no?Math.round(st.ok/(st.ok+st.no)*100)+'%':'–';$('#heroScoreS').textContent=st.ok+st.no?`${st.ok} benar dari ${st.ok+st.no} dijawab`:'belum mulai'}
+function initHome(){$('#miniSila').innerHTML=SILA_S.map(x=>`<i>${x}</i>`).join('');
+ setTimeout(()=>$$('#miniSila i').forEach((el,i)=>setTimeout(()=>el.style.width=(100-i*12)+'%',i*120)),1500);
+ const m=['1 Juni 1945 · <b>Hari Lahir Pancasila</b>','Piagam Jakarta · <b>22 Juni 1945</b>','Pasal 37 · <b>1/3 · 2/3 · 50%+1</b>','MK · <b>uji UU terhadap UUD</b>','Dekrit · <b>5 Juli 1959</b>','EIU 2022 · <b>Flawed Democracy</b>','Ekasila · <b>Gotong royong</b>','Unamendable · <b>bentuk NKRI</b>'].map(x=>`<span>${x}</span><span class="h">/</span>`).join('');
+ $('#marq').innerHTML=m+m;
+ $('#hafal').innerHTML=HAF.map(h=>`<div class="card hf lift"><div class="v">${h[0]}</div><div class="l">${h[1]}</div></div>`).join('')}
+
+/* ---------- navigasi ---------- */
+const PAGES=['beranda','bab1','bab2','latihan'];let pt=null;
+function setNav(id){$$('nav.menu a').forEach(a=>a.classList.toggle('on',a.dataset.p===id));const a=$(`nav.menu a[data-p="${id}"]`),pl=$('#pill');if(a){pl.style.left=a.offsetLeft+'px';pl.style.width=a.offsetWidth+'px'}}
+function show(id,anim=true){if(!PAGES.includes(id))id='beranda';if(id===S.page)return;
+ const pi=PAGES.indexOf(S.page),ni=PAGES.indexOf(id),dx=pi===-1||ni>=pi?'28px':'-28px';
+ const cur=S.page?$(`.page[data-p="${S.page}"]`):null,nx=$(`.page[data-p="${id}"]`);S.page=id;setNav(id);clearTimeout(pt);
+ $$('.page').forEach(p=>{if(p!==cur)p.classList.remove('on','enter','leave')});
+ const go=()=>{if(cur)cur.classList.remove('on','leave','enter');nx.style.setProperty('--dx',dx);nx.classList.add('on');nx.classList.remove('enter');void nx.offsetWidth;if(anim)nx.classList.add('enter');scrollTo(0,0);
+  if(id==='bab1'||id==='bab2'){const b=id==='bab1'?'b1':'b2';renderStep(b,false)}if(id==='latihan'){S.fin=false;renderQuiz(false)}
+  document.title=(id==='beranda'?'':({bab1:'Bab 1',bab2:'Bab 2',latihan:'Latihan'})[id]+' · ')+'Belajar Pancasila XI';onScroll()};
+ if(cur&&anim){cur.style.setProperty('--dx',dx);cur.classList.add('leave');pt=setTimeout(go,230)}else go()}
+function nav(id){if(id===S.page){scrollTo({top:0,behavior:'smooth'});return}try{history.pushState(null,'','#'+id)}catch(e){}SFX.click();show(id,true)}
+addEventListener('hashchange',()=>show(location.hash.slice(1)||'beranda'));
+addEventListener('popstate',()=>show(location.hash.slice(1)||'beranda'));
+
+/* ---------- event ---------- */
+function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;$('#toasts').appendChild(e);setTimeout(()=>e.remove(),2400)}
+function syncSfx(){$('#btnSfx').classList.toggle('on',S.sfx);$('#icoS').innerHTML=S.sfx?'<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>':'<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/>';$('#fSfx').textContent=S.sfx?'Matikan suara':'Nyalakan suara'}
+const A={
+ prev:e=>goStep(e.dataset.b,S.step[e.dataset.b]-1,true),
+ next:e=>{const b=e.dataset.b;if(S.step[b]<BAB[b].length-1)goStep(b,S.step[b]+1,true);else nav(b==='b1'?'bab2':'latihan')},
+ go:e=>goStep(e.dataset.b,+e.dataset.i,false),
+ ev:e=>{S.sel.ev=+e.dataset.i;$$('.tl-n').forEach((n,i)=>n.classList.toggle('on',i===S.sel.ev));const d=$('#evd');d.innerHTML=EV[S.sel.ev][2];d.style.animation='none';void d.offsetWidth;d.style.animation='';SFX.pop()},
+ kd:e=>{S.sel.kd=+e.dataset.i;$$('.o-n').forEach((n,i)=>n.classList.toggle('on',i===S.sel.kd));$('#kdd').innerHTML=kdDetail();SFX.pop()},
+ sila:e=>{S.sel.sila=+e.dataset.i;$('#pyr').outerHTML=pyramid();$('#sld').innerHTML=silaDetail();SFX.pop()},
+ sort:e=>{const i=+e.dataset.i,n=+e.dataset.n;S.sort[i]=n;(n===SORT[i][1]?SFX.ok():SFX.no());renderStep('b1',false)},
+ tebak:e=>{const i=+e.dataset.i,n=+e.dataset.n;S.tebak[i]=n;(n===TEBAK[i][1]?SFX.ok():SFX.no());renderStep('b1',false)},
+ terbuka:e=>{S.terbuka=+e.dataset.i;$$('[data-a=terbuka]').forEach(b=>b.classList.toggle('on',b===e));const ok=e.dataset.ok==='1';$('#tbres').innerHTML=`<div class="res ${ok?'ok':'no'}">${ok?'Sesuai ideologi terbuka: nilai dasar tetap, penerapannya menyesuaikan zaman.':'Bertentangan: nilai dasar Pancasila tidak boleh diubah. Yang boleh berkembang hanya penjabaran dan penerapannya.'}</div>`;ok?SFX.ok():SFX.no()},
+ rv:e=>{const k=e.dataset.k;S.rv.has(k)?S.rv.delete(k):S.rv.add(k);SFX.pop();const b=S.page==='bab1'?'b1':'b2';const y=scrollY;renderStep(b,false);scrollTo(0,y)},
+ cs:e=>{S.sel.cs=+e.dataset.i;$$('.cs').forEach((n,i)=>n.classList.toggle('on',i===S.sel.cs));$('#csd').innerHTML=csDetail();SFX.pop()},
+ adn:()=>{const a=$('#adn'),n=a.children.length;if(n>4){a.innerHTML='<div class="o">Naskah asli UUD 1945</div>';SFX.click();return}a.insertAdjacentHTML('beforeend',`<div class="n">+ Perubahan ke-${n} (${1998+n})</div>`);SFX.pop();if(n===4)toast('Empat kali adendum, naskah asli tetap ada')},
+ lb:e=>{S.sel.lb=e.dataset.k;$$('.lbc').forEach(n=>n.classList.toggle('on',n.dataset.k===S.sel.lb));$('#lbd').innerHTML=lbDetail();SFX.pop()},
+ lbq:e=>{const i=+e.dataset.i;S.tebak['l'+i]=e.dataset.k;(e.dataset.k===LBQ[i][1]?SFX.ok():SFX.no());const y=scrollY;renderStep('b2',false);scrollTo(0,y)},
+ kdm:e=>{S.sel.kdm=e.dataset.v;$$('[data-a=kdm]').forEach(b=>b.classList.toggle('on',b===e));$('#kdg').innerHTML=kdmDiagram();SFX.click()},
+ pil:e=>{S.sel.pil=+e.dataset.i;const y=scrollY;renderStep('b2',false);scrollTo(0,y);SFX.pop()},
+ mm:e=>{S.sel.mm=e.dataset.v;$$('[data-a=mm]').forEach(b=>b.classList.toggle('on',b===e));$('#dots').className='dots '+S.sel.mm;$('#mmd').innerHTML=mmDetail();SFX.click()},
+ ck:e=>{const i=+e.dataset.i;S.ck.has(i)?S.ck.delete(i):S.ck.add(i);e.classList.toggle('on',S.ck.has(i));$('.bx',e).textContent=S.ck.has(i)?'✓':'';$('#shareBtn').disabled=S.ck.size<CEK.length;$('#shareT').textContent=`${S.ck.size}/${CEK.length} langkah dicek`;SFX.click()},
+ share:()=>{toast('Sudah dicek semua, aman dibagikan');SFX.ok()},
+ bn:()=>{S.sel.bn=(S.sel.bn+1)%4;$('#bn4').innerHTML=bnHtml();SFX.step()},
+ bnr:()=>{S.sel.bn=0;$('#bn4').innerHTML=bnHtml();SFX.click()},
+ ans:e=>{const j=+e.dataset.j;if(S.ans[S.qi]!==undefined)return;S.ans[S.qi]=j;save();(j===Q[S.qi][3]?SFX.ok():SFX.no());renderQuiz(false)},
+ qnext:()=>{const l=qList(),p=l.indexOf(S.qi);if(p<l.length-1){S.qi=l[p+1];renderQuiz(true);SFX.click()}else{if(l.every(j=>S.ans[j]!==undefined)){S.fin=true;renderQuiz(true);SFX.win()}else{const u=l.find(j=>S.ans[j]===undefined);S.qi=u;renderQuiz(true);toast('Masih ada soal yang belum dijawab')}}qTop()},
+ qprev:()=>{const l=qList(),p=l.indexOf(S.qi);if(p>0){S.qi=l[p-1];renderQuiz(true);SFX.click()}qTop()},
+ qgo:e=>{S.qi=+e.dataset.i;S.fin=false;renderQuiz(true);SFX.click();qTop()},
+ qf:e=>{S.qf=e.dataset.f;S.fin=false;const l=qList();if(l.length)S.qi=l[0];renderQuiz(true);SFX.click()},
+ qback:()=>{S.fin=false;const l=qList();S.qi=l[0];renderQuiz(true)},
+ qreset:()=>openModal('Ulangi latihan?','Semua jawaban latihan dihapus. Progres materi tetap tersimpan.','quiz'),
+ learn:e=>{const b=e.dataset.b,i=+e.dataset.i;S.step[b]=i;save();},
+ sfx:()=>{S.sfx=!S.sfx;save();syncSfx();if(S.sfx)SFX.ok();toast(S.sfx?'Efek suara aktif':'Efek suara dimatikan')},
+ wipe:()=>openModal('Hapus semua progres?','Topik yang sudah dibaca dan semua jawaban latihan akan dihapus.','all'),
+ mno:()=>closeModal(),
+ myes:()=>{if(mode==='all'){S.done.clear();S.step.b1=0;S.step.b2=0}S.ans={};S.fin=false;S.qi=0;save();closeModal();renderHome();if(S.page==='latihan')renderQuiz(true);if(S.page==='bab1')renderStep('b1',false);if(S.page==='bab2')renderStep('b2',false);toast('Progres dihapus')},
+ totop:()=>scrollTo({top:0,behavior:'smooth'})
+};
+let mode='all';
+function openModal(t,p,m){mode=m;$('#mT').textContent=t;$('#mP').textContent=p;$('#modal').classList.add('open');SFX.click()}
+function closeModal(){$('#modal').classList.remove('open')}
+function qTop(){if(innerWidth<900){const t=$('#qMain').getBoundingClientRect().top+scrollY-$('#top').offsetHeight-10;if(scrollY>t)scrollTo({top:t,behavior:'smooth'})}}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-a]');
+ if(t&&A[t.dataset.a]){A[t.dataset.a](t);if(t.tagName!=='A')return}
+ const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(!PAGES.includes(id))return;e.preventDefault();nav(id)});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')closeModal();
+ if(e.target.closest('input'))return;
+ if((e.key==='Enter'||e.key===' ')&&e.target.closest('svg [data-a]')){e.preventDefault();const t=e.target.closest('[data-a]');A[t.dataset.a](t);return}
+ if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const d=e.key==='ArrowRight'?1:-1;
+ if(S.page==='bab1'||S.page==='bab2'){const b=S.page==='bab1'?'b1':'b2';goStep(b,S.step[b]+d,false)}
+ if(S.page==='latihan')(d>0?A.qnext:A.qprev)()});
+$('#qFilter').addEventListener('click',e=>{const b=e.target.closest('button');if(b)A.qf(b)});
+$('#btnSfx').addEventListener('click',A.sfx);
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+document.addEventListener('input',e=>{if(e.target.id==='nR'||e.target.id==='nI'){const v=parseInt(e.target.value,10);if(!Number.isFinite(v)||v<3)return;S.sel.n=Math.min(2000,v);const o=e.target.id==='nR'?$('#nI'):$('#nR');if(o)o.value=S.sel.n;calc37()}});
+function onScroll(){const y=scrollY;$('#top').classList.toggle('sc',y>8);const h=document.documentElement.scrollHeight-innerHeight;$('#progress').style.transform=`scaleX(${h>0?y/h:0})`}
+let tk=false;addEventListener('scroll',()=>{if(!tk){requestAnimationFrame(()=>{onScroll();tk=false});tk=true}},{passive:true});
+addEventListener('resize',()=>setNav(S.page));
+
+/* ---------- mulai ---------- */
+$('#t-b1').innerHTML=shell('b1');$('#t-b2').innerHTML=shell('b2');
+syncSfx();initHome();renderHome();
+const start=(location.hash||'').slice(1);
+setTimeout(()=>{$('#intro').classList.add('done');show(PAGES.includes(start)?start:'beranda',true)},1100);
+}
+</script>
+</body>
+</html>
