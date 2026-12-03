@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Belajar Pancasila XI</title>
+<script>try{var t=localStorage.getItem("pkn11-theme");if(t&&t!=="navy")document.documentElement.dataset.accent=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -14,13 +15,16 @@
    COLOUR: merah #c8102e dominan, putih, emas sebagai aksen; hijau/merah hanya untuk benar/salah
    TYPE: Plus Jakarta Sans 800 judul, 500 isi. LAYOUT: header pil, halaman Beranda / Bab 1 / Bab 2 / Latihan */
 :root{color-scheme:light dark;
-  --bg:light-dark(#fbf7f3,#140c0d);--sf:light-dark(#fff,#1f1415);--sf2:light-dark(#fbf5f1,#261a1b);
-  --ink:light-dark(#2a1517,#f6ecea);--mu:light-dark(#7c6567,#b8a2a3);--ln:light-dark(#efe4df,#382527);--ln2:light-dark(#f6efeb,#2c1e1f);
-  --red:#c8102e;--red2:light-dark(#9e0b23,#ff6b7d);--rbg:light-dark(#fdedef,#3a1519);--rln:light-dark(#f7cdd3,#5c2229);
-  --gold:light-dark(#a87a12,#e6b84a);--gbg:light-dark(#fbf3de,#32280f);
+  --bg:light-dark(#faf8f4,#0d1424);--sf:light-dark(#fff,#151e33);--sf2:light-dark(#fbfcfe,#1a2540);
+  --ink:light-dark(#1e293b,#e8edf7);--mu:light-dark(#64748b,#9aa8c2);--ln:light-dark(#e6eaf1,#26324d);--ln2:light-dark(#eef1f6,#1e2a44);
+  --red:light-dark(#0f1e3d,#5b8def);--red2:light-dark(#2f5fd0,#a9c4f7);--rbg:light-dark(#eef3fd,#1b2b4d);--rln:light-dark(#d6e1f7,#2c4170);
+  --gold:light-dark(#b7791f,#e6b84a);--gbg:light-dark(#fdf4e3,#32280f);
   --ok:light-dark(#178a57,#4cc38a);--okbg:light-dark(#e6f6ee,#12301f);--bad:light-dark(#c62828,#ff7b7b);--badbg:light-dark(#fdecec,#3a1616);
   --r:22px;--sh:0 1px 2px rgba(60,10,15,.05),0 6px 18px rgba(60,10,15,.06);--sh2:0 4px 8px rgba(60,10,15,.06),0 18px 40px rgba(60,10,15,.12);
   --e:cubic-bezier(.22,.8,.24,1);--f:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+:root[data-accent=merah]{--bg:light-dark(#fbf7f3,#140c0d);--sf:light-dark(#fff,#1f1415);--sf2:light-dark(#fbf5f1,#261a1b);--ink:light-dark(#2a1517,#f6ecea);--mu:light-dark(#7c6567,#b8a2a3);--ln:light-dark(#efe4df,#382527);--ln2:light-dark(#f6efeb,#2c1e1f);--red:#c8102e;--red2:light-dark(#9e0b23,#ff6b7d);--rbg:light-dark(#fdedef,#3a1519);--rln:light-dark(#f7cdd3,#5c2229)}
+:root[data-accent=hijau]{--bg:light-dark(#f7faf7,#0c1510);--sf:light-dark(#fff,#132018);--sf2:light-dark(#f8fbf8,#18291f);--ink:light-dark(#17261d,#e6f2ea);--mu:light-dark(#5f7266,#9db5a5);--ln:light-dark(#e2ece5,#24382b);--ln2:light-dark(#edf4ef,#1c2e22);--red:light-dark(#166534,#4cc38a);--red2:light-dark(#15803d,#86e0ad);--rbg:light-dark(#e8f5ec,#16301f);--rln:light-dark(#c6e6d0,#24502f)}
+:root[data-accent=biru]{--bg:light-dark(#f8fafc,#0b1220);--sf:light-dark(#fff,#121b2e);--sf2:light-dark(#f8fafd,#17223a);--ink:light-dark(#0f172a,#e5ecf8);--mu:light-dark(#5b6b84,#98a8c4);--ln:light-dark(#e2e8f2,#24324e);--ln2:light-dark(#eef2f8,#1c2943);--red:light-dark(#1d4ed8,#6c9bff);--red2:light-dark(#2563eb,#a5c3ff);--rbg:light-dark(#eaf1ff,#18294d);--rln:light-dark(#cddcfb,#2a4373)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{overflow-x:clip;scroll-padding-top:80px}
@@ -35,7 +39,7 @@ main{flex:1}
 #intro{position:fixed;inset:0;background:var(--red);z-index:200;display:grid;place-items:center;transition:transform .9s var(--e),opacity .9s var(--e)}
 #intro.done{transform:translateY(-100%);opacity:.6;pointer-events:none}
 #intro .t{color:#fff;font-size:clamp(22px,5vw,32px);font-weight:800;letter-spacing:-.02em;text-align:center;opacity:0;animation:up .7s .1s var(--e) forwards}
-#intro .s{color:#ffd9de;font-size:14px;text-align:center;margin-top:4px;opacity:0;animation:up .7s .25s var(--e) forwards}
+#intro .s{color:rgba(255,255,255,.75);font-size:14px;text-align:center;margin-top:4px;opacity:0;animation:up .7s .25s var(--e) forwards}
 #intro .bar{width:150px;height:4px;border-radius:9px;background:rgba(255,255,255,.2);margin:18px auto 0;overflow:hidden}
 #intro .bar i{display:block;height:100%;width:0;background:#fff;animation:barIn 1s .2s var(--e) forwards}
 @keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -152,7 +156,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:14.5px}
 @media(max-width:560px){.fc1{left:0;width:80%}.fc2{right:0;top:auto;bottom:4%;width:50%}.fc3{left:0;bottom:8%;width:46%}.fbig{font-size:28px}.stk{width:76px;height:76px;font-size:12px}}
 .marq{background:var(--red);color:#fff;overflow:hidden;padding:14px 0;transform:rotate(-1.2deg);margin:10px -10px 0}
 .marq-t{display:flex;gap:30px;width:max-content;animation:mq 42s linear infinite;font-weight:700;font-size:15px;white-space:nowrap}
-.marq-t b{color:#ffd76a}.marq-t span.h{opacity:.4}
+.marq-t b{color:#fff;opacity:.72}.marq-t span.h{opacity:.4}
 @keyframes mq{to{transform:translateX(-50%)}}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;margin-top:50px}
 .kpi{padding:22px 16px;text-align:center;border-right:1px solid var(--ln)}.kpi:last-child{border-right:none}
@@ -233,7 +237,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:14.5px}
 /* orbit */
 .orbit{position:relative;width:min(100%,380px);aspect-ratio:1;margin:0 auto}
 .orbit::before{content:"";position:absolute;inset:14%;border-radius:50%;border:2px dashed var(--rln)}
-.o-c{position:absolute;inset:34%;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;text-align:center;font-weight:800;font-size:clamp(13px,3.4vw,16px);box-shadow:0 12px 30px rgba(200,16,46,.3)}
+.o-c{position:absolute;inset:34%;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;text-align:center;font-weight:800;font-size:clamp(13px,3.4vw,16px);box-shadow:0 12px 30px rgba(0,0,0,.18)}
 .o-n{position:absolute;transform:translate(-50%,-50%);width:clamp(84px,27%,118px);min-height:44px;padding:8px 6px;border-radius:14px;background:var(--sf);border:1px solid var(--ln);font-size:12.5px;font-weight:700;line-height:1.25;box-shadow:var(--sh);transition:all .35s var(--e)}
 .o-n.on{background:var(--gold);border-color:var(--gold);color:#fff;transform:translate(-50%,-50%) scale(1.08)}
 /* pyramid */
@@ -264,7 +268,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:14.5px}
 .ly{display:grid;grid-template-columns:140px minmax(0,1fr);gap:12px;align-items:center;padding:12px 14px;border-radius:14px}
 .ly b{font-size:14.5px}.ly p{font-size:14px}
 .ly:nth-child(1){background:var(--red);color:#fff}
-.ly:nth-child(2){background:color-mix(in srgb,var(--red) 20%,var(--sf));}
+.ly:nth-child(2){background:color-mix(in srgb,var(--red2) 22%,var(--sf));}
 .ly:nth-child(3){background:var(--rbg)}
 @media(max-width:560px){.ly{grid-template-columns:1fr;gap:2px}}
 .res{margin-top:10px;padding:12px 14px;border-radius:14px;font-size:14.5px;font-weight:600;animation:fl .4s var(--e)}
@@ -275,7 +279,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:14.5px}
 @media(max-width:460px){.rv{grid-template-columns:1fr}}
 .rc{min-height:112px;padding:14px;border-radius:16px;text-align:left;background:var(--sf2);border:1px solid var(--ln);display:flex;flex-direction:column;justify-content:space-between;gap:8px;transition:background .35s,color .35s}
 .rc .q{font-weight:800;font-size:15px}.rc .a{font-size:14px;color:var(--mu)}
-.rc.on{background:var(--red);border-color:var(--red);color:#fff}.rc.on .a{color:#ffe4e8;font-weight:600}
+.rc.on{background:var(--red);border-color:var(--red);color:#fff}.rc.on .a{color:rgba(255,255,255,.82);font-weight:600}
 /* constitution timeline */
 .ct{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .cs{padding:12px 10px;border-radius:14px;text-align:left;border:2px solid transparent;transition:all .35s var(--e);min-height:92px}
@@ -308,7 +312,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:14.5px}
 @media(max-width:600px){.lb{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .lbc{padding:14px;border-radius:16px;text-align:left;background:var(--sf2);border:1px solid var(--ln);min-height:88px;transition:all .35s var(--e)}
 .lbc .n{font-size:20px;font-weight:800}.lbc .s{font-size:12.5px;color:var(--mu);line-height:1.3}
-.lbc.on{background:var(--red);border-color:var(--red);color:#fff}.lbc.on .s{color:#ffe4e8}
+.lbc.on{background:var(--red);border-color:var(--red);color:#fff}.lbc.on .s{color:rgba(255,255,255,.82)}
 .shift{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .shift .p{padding:12px 16px;border-radius:14px;font-weight:800}
 .shift .a{flex:1;min-width:80px;height:4px;background:linear-gradient(90deg,var(--mu),var(--red));border-radius:9px;position:relative}
@@ -408,15 +412,24 @@ table.tb{width:100%;border-collapse:collapse;font-size:14.5px}
 .fin p{color:var(--mu);margin:8px auto 16px;max-width:460px}
 .empty{padding:30px;text-align:center;color:var(--mu)}
 
+/* tema */
+.tools{display:flex;gap:6px;position:relative}
+.tpop{position:absolute;right:0;top:50px;z-index:70;background:var(--sf);border:1px solid var(--ln);border-radius:18px;box-shadow:var(--sh2);padding:12px;width:230px;display:none;animation:fl .3s var(--e)}
+.tpop.open{display:block}
+.tpop .h{font-size:13px;font-weight:800;color:var(--mu);padding:0 4px 8px}
+.tsw{display:flex;align-items:center;gap:10px;width:100%;padding:8px;border-radius:12px;font-weight:700;font-size:14px;min-height:44px;text-align:left}
+.tsw:hover{background:var(--sf2)}
+.tsw.on{background:var(--rbg)}
+.tsw i{width:30px;height:30px;border-radius:9px;flex-shrink:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);display:grid;place-items:center;color:#fff;font-style:normal;font-size:13px}
 /* footer, toast, modal */
-footer{background:var(--red);color:#ffe4e8;margin-top:30px;position:relative;overflow:hidden}
+footer{background:var(--red);color:rgba(255,255,255,.82);margin-top:30px;position:relative;overflow:hidden}
 footer::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.07);right:-120px;top:-180px}
 .f-top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;padding:50px 0 34px;position:relative}
 @media(max-width:760px){.f-top{grid-template-columns:1fr}}
 .f-brand{font-size:26px;font-weight:800;color:#fff;letter-spacing:-.03em;line-height:1.15}
 .f-top p{font-size:14px;margin-top:8px;max-width:320px}
 .f-h{font-size:13px;font-weight:800;color:#fff;margin-bottom:10px}
-.f-links a{display:block;color:#ffe4e8;text-decoration:none;padding:4px 0;font-size:14.5px;transition:transform .3s var(--e)}
+.f-links a{display:block;color:rgba(255,255,255,.82);text-decoration:none;padding:4px 0;font-size:14.5px;transition:transform .3s var(--e)}
 .f-links a:hover{color:#fff;transform:translateX(4px)}
 .f-act{display:grid;gap:8px}
 .f-act button{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:14px;font-weight:700;min-height:44px}
@@ -450,7 +463,7 @@ footer::before{content:"";position:absolute;width:420px;height:420px;border-radi
       <a href="#bab2" data-p="bab2">Bab 2</a>
       <a href="#latihan" data-p="latihan">Latihan</a>
     </nav>
-    <div class="tools"><button class="ibtn on" id="btnSfx" aria-label="Efek suara" title="Efek suara"><svg id="icoS" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg></button></div>
+    <div class="tools"><button class="ibtn" id="btnTheme" data-a="tpop" aria-label="Ganti warna tema" title="Ganti warna tema" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.6-.8 1.6-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a5 5 0 0 0 5-5C21 6.5 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7.2" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg></button><div class="tpop" id="tpop" role="menu"><div class="h">Warna tema</div><div id="tlist"></div></div><button class="ibtn on" id="btnSfx" aria-label="Efek suara" title="Efek suara"><svg id="icoS" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg></button></div>
   </div>
 </header>
 
@@ -543,7 +556,7 @@ footer::before{content:"";position:absolute;width:420px;height:420px;border-radi
     <div class="f-top">
       <div><div class="f-brand">Belajar Pancasila XI.</div><p>Ringkasan materi Bab 1 dan Bab 2 sesuai kisi-kisi ASAS, dengan visual interaktif dan 45 latihan soal.</p></div>
       <div><div class="f-h">Halaman</div><div class="f-links"><a href="#beranda">Beranda</a><a href="#bab1">Bab 1 · Menjiwai Pancasila</a><a href="#bab2">Bab 2 · Demokrasi</a><a href="#latihan">Latihan soal</a></div></div>
-      <div><div class="f-h">Lainnya</div><div class="f-act"><button data-a="sfx"><span id="fSfx">Matikan suara</span></button><button data-a="wipe">Hapus semua progres</button></div></div>
+      <div><div class="f-h">Lainnya</div><div class="f-act"><button data-a="tcycle"><span id="fTheme">Ganti tema</span></button><button data-a="sfx"><span id="fSfx">Matikan suara</span></button><button data-a="wipe">Hapus semua progres</button></div></div>
     </div>
     <div class="f-big" aria-hidden="true">Bhinneka Tunggal Ika</div>
     <div class="f-bot"><span>Pendidikan Pancasila Kelas XI · Persiapan ASAS</span><button data-a="totop">Kembali ke atas ↑</button></div>
@@ -674,7 +687,7 @@ const B1=[
  <div class="g2" style="margin-top:14px"><div class="box"><h5>Sila 1 · ${SILA[0]}</h5><p>Menghormati keyakinan orang lain, tidak memaksakan agama.</p></div><div class="box"><h5>Sila 2 · ${SILA[1]}</h5><p>Menghargai martabat manusia, menolong tanpa diskriminasi.</p></div></div>
  ${tip('Satu tindakan bisa mencerminkan lebih dari satu sila sekaligus. Di soal, pilih yang <b>paling</b> tampak.')}`},
 {t:'Hakikat ideologi',s:'Etimologi & fungsi',v:()=>`
- <div class="flow" style="justify-content:center;margin:6px 0 16px"><div class="fn">Ideos / idea<small>gagasan, cita-cita</small></div><span class="ar">+</span><div class="fn">Logos<small>ilmu, pemikiran</small></div><span class="ar">=</span><div class="fn" style="background:var(--red);color:#fff;border-color:var(--red)">Ideologi<small style="color:#ffe4e8">ilmu tentang gagasan</small></div></div>
+ <div class="flow" style="justify-content:center;margin:6px 0 16px"><div class="fn">Ideos / idea<small>gagasan, cita-cita</small></div><span class="ar">+</span><div class="fn">Logos<small>ilmu, pemikiran</small></div><span class="ar">=</span><div class="fn" style="background:var(--red);color:#fff;border-color:var(--red)">Ideologi<small style="color:rgba(255,255,255,.82)">ilmu tentang gagasan</small></div></div>
  ${p('Ideologi = kumpulan gagasan, nilai, keyakinan, dan pandangan yang jadi pedoman suatu kelompok atau bangsa.')}
  <div class="box red"><h5>Menurut Miriam Budiardjo</h5><p>Seperangkat nilai atau keyakinan yang secara menyeluruh dan mendalam membentuk pandangan seseorang atau kelompok terhadap dunia dan kehidupan.</p></div>
  ${h4('Fungsi ideologi')}
@@ -728,7 +741,7 @@ const B2=[
  ${tip('Unamendable provision = ketentuan yang <b>tidak dapat diamandemen</b>, yaitu bentuk NKRI.')}`},
 {t:'Lembaga negara',s:'Setelah amandemen',v:()=>`
  ${h4('Shift of legislative power · Pasal 20 Ayat (1)')}
- <div class="shift"><div class="p" style="background:var(--sf2);border:1px solid var(--ln)">Presiden<br><small class="hint">sebelum amandemen</small></div><div class="a"></div><div class="p" style="background:var(--red);color:#fff">DPR<br><small style="color:#ffe4e8">memegang kekuasaan membentuk UU</small></div></div>
+ <div class="shift"><div class="p" style="background:var(--sf2);border:1px solid var(--ln)">Presiden<br><small class="hint">sebelum amandemen</small></div><div class="a"></div><div class="p" style="background:var(--red);color:#fff">DPR<br><small style="color:rgba(255,255,255,.82)">memegang kekuasaan membentuk UU</small></div></div>
  <p class="hint" style="margin-top:8px">Presiden tetap ikut membahas RUU bersama DPR.</p>
  ${h4('Ketuk lembaganya')}
  <div class="lb">${Object.keys(LB).map(k=>`<button class="lbc ${k===S.sel.lb?'on':''}" data-a="lb" data-k="${k}"><div class="n">${k}</div><div class="s">${LB[k][0]}</div></button>`).join('')}</div>
@@ -799,14 +812,14 @@ const BAB={b1:B1,b2:B2};
 function kdDetail(){const k=KD[S.sel.kd];return `<div class="detail"><b>${k[0]}</b> · ${k[1]}<br><span class="hint">Contoh: ${k[2]}</span></div>`}
 function silaDetail(){const i=S.sel.sila;const before=SILA_S.slice(0,i).map((x,j)=>'sila '+(j+1)).join(', '),after=SILA_S.slice(i+1).map((x,j)=>'sila '+(i+j+2)).join(', ');
  return `<div class="detail"><b>Sila ${i+1} · ${SILA[i]}</b><br>${i===0?'Jadi dasar yang <b>menjiwai seluruh sila lainnya</b>.':'Dijiwai oleh '+before+'.'}${after?(i===0?'':' Ikut menjiwai '+after+'.'):' Mencerminkan nilai seluruh sila sebelumnya.'}</div>`}
-function pyramid(){const W=440,H=300,lh=54,g=4;let out='';for(let i=0;i<5;i++){const yb=H-i*(lh+g),yt=yb-lh,w0=W-i*70,w1=W-(i+1)*70+((i===4)?40:0),x0=(W-w0)/2,x1=(W-w1)/2;const on=i===S.sel.sila;out+=`<g data-a="sila" data-i="${i}" role="button" tabindex="0" aria-label="Sila ${i+1}"><polygon points="${x0},${yb} ${x0+w0},${yb} ${x1+w1},${yt} ${x1},${yt}" fill="${on?'var(--red)':['#f9d5da','#f6c2c9','#f2aeb8','#ee9aa6','#ea8795'][i]}" stroke="var(--sf)" stroke-width="2"/><text x="${W/2}" y="${yt+lh/2+5}" text-anchor="middle" font-size="14" fill="${on?'#fff':'#5a0d18'}">${i+1} · ${SILA_S[i]}</text></g>`}
+function pyramid(){const W=440,H=300,lh=54,g=4;let out='';for(let i=0;i<5;i++){const yb=H-i*(lh+g),yt=yb-lh,w0=W-i*70,w1=W-(i+1)*70+((i===4)?40:0),x0=(W-w0)/2,x1=(W-w1)/2;const on=i===S.sel.sila;out+=`<g data-a="sila" data-i="${i}" role="button" tabindex="0" aria-label="Sila ${i+1}"><polygon points="${x0},${yb} ${x0+w0},${yb} ${x1+w1},${yt} ${x1},${yt}" style="fill:${on?'var(--red)':`color-mix(in srgb,var(--red2) ${14+i*9}%,var(--sf))`};stroke:var(--sf);stroke-width:2"/><text x="${W/2}" y="${yt+lh/2+5}" text-anchor="middle" font-size="14" style="fill:${on?'#fff':'var(--ink)'}">${i+1} · ${SILA_S[i]}</text></g>`}
  return `<svg class="pyr" id="pyr" viewBox="0 0 ${W} ${H+4}" role="img" aria-label="Piramida sila Pancasila">${out}</svg>`}
 function csDetail(){const c=CONST[S.sel.cs];return `<div class="detail"><b>${c.n} (${c.y})</b> · Bentuk negara: <b>${c.b}</b> · Sistem: <b>${c.s}</b><br>${c.d}</div>`}
 function lbDetail(){const l=LB[S.sel.lb];return `<div class="detail"><b>${S.sel.lb} · ${l[0]}</b><br>${l[1]}</div>`}
 function kdmDiagram(){if(S.sel.kdm==='before')return `<div class="kd anim"><div class="n">Rakyat</div><div class="dn"></div><div class="n top">MPR · lembaga tertinggi negara</div><div class="eq">"dilakukan sepenuhnya oleh MPR"</div><div class="dn"></div><div class="row">${['Presiden','DPR','DPA','BPK','MA'].map(x=>`<span class="n">${x}</span>`).join('')}</div><div class="eq">Lembaga lain berada di bawah MPR</div></div>`;
  return `<div class="kd anim"><div class="n">Rakyat</div><div class="dn"></div><div class="n uud">Dilaksanakan menurut UUD</div><div class="dn"></div><div class="row">${['MPR','DPR','DPD','Presiden','MK','MA','BPK'].map(x=>`<span class="n">${x}</span>`).join('')}</div><div class="eq">Lembaga sejajar, saling mengawasi (checks and balances)</div></div>`}
-function pillars(){const W=560,H=250;let c='';for(let i=0;i<10;i++){const x=28+i*52,on=i===S.sel.pil,rol=i===3;c+=`<g data-a="pil" data-i="${i}" role="button" aria-label="Pilar ${i+1}"><rect x="${x}" y="72" width="36" height="140" rx="4" fill="${on?'var(--red)':rol?'#e6b84a':'#f2c9cf'}"/><rect x="${x-4}" y="64" width="44" height="10" rx="3" fill="${on?'var(--red)':rol?'#c99a2e':'#e9aab3'}"/><text x="${x+18}" y="148" text-anchor="middle" font-size="15" fill="${on?'#fff':'#5a0d18'}">${i+1}</text></g>`}
- return `<svg class="pil" viewBox="0 0 ${W} ${H}" role="img" aria-label="Sepuluh pilar demokrasi Pancasila"><polygon points="20,62 ${W/2},8 ${W-20},62" fill="var(--red)"/><text x="${W/2}" y="50" text-anchor="middle" font-size="15" fill="#fff">Demokrasi Pancasila</text>${c}<rect x="14" y="214" width="${W-28}" height="14" rx="4" fill="#e9aab3"/><rect x="4" y="230" width="${W-8}" height="14" rx="4" fill="#d98593"/></svg>
+function pillars(){const W=560,H=250;let c='';for(let i=0;i<10;i++){const x=28+i*52,on=i===S.sel.pil,rol=i===3;c+=`<g data-a="pil" data-i="${i}" role="button" aria-label="Pilar ${i+1}"><rect x="${x}" y="72" width="36" height="140" rx="4" style="fill:${on?'var(--red)':rol?'var(--gold)':'color-mix(in srgb,var(--red2) 22%,var(--sf))'}"/><rect x="${x-4}" y="64" width="44" height="10" rx="3" style="fill:${on?'var(--red)':rol?'var(--gold)':'color-mix(in srgb,var(--red2) 36%,var(--sf))'}"/><text x="${x+18}" y="148" text-anchor="middle" font-size="15" style="fill:${on||rol?'#fff':'var(--ink)'}">${i+1}</text></g>`}
+ return `<svg class="pil" viewBox="0 0 ${W} ${H}" role="img" aria-label="Sepuluh pilar demokrasi Pancasila"><polygon points="20,62 ${W/2},8 ${W-20},62" style="fill:var(--red)"/><text x="${W/2}" y="50" text-anchor="middle" font-size="15" style="fill:#fff">Demokrasi Pancasila</text>${c}<rect x="14" y="214" width="${W-28}" height="14" rx="4" style="fill:color-mix(in srgb,var(--red) 30%,var(--sf))"/><rect x="4" y="230" width="${W-8}" height="14" rx="4" style="fill:color-mix(in srgb,var(--red) 45%,var(--sf))"/></svg>
  <div class="detail" id="pild" style="text-align:center"><b>Pilar ${S.sel.pil+1}</b> · Demokrasi ${PIL[S.sel.pil].charAt(0).toLowerCase()+PIL[S.sel.pil].slice(1)}</div>`}
 function mmDetail(){return S.sel.mm==='may'?`<div class="res no">Mayorokrasi: 25 siswa memutuskan tanpa memberi kesempatan 5 siswa lain bicara. Mayoritas mendominasi dan mengabaikan hak minoritas. Ini tidak dibenarkan dalam demokrasi Pancasila.</div>`:`<div class="res ok">Musyawarah mufakat: semua 30 siswa didengar, keputusan diambil bersama lewat diskusi. Ini demokrasi konsensus, sesuai sila keempat.</div>`}
 function bnHtml(){return BN.map((b,i)=>`<div class="bnn ${i<=S.sel.bn?'on':''} ${i===S.sel.bn?'cur':''}"><div class="k">${i+1}</div><h5>${b[0]}</h5><p>${b[1]}</p>${i<=S.sel.bn?`<p style="color:var(--red2);font-weight:600">${b[2]}</p>`:''}</div>`).join('')}
@@ -927,6 +940,13 @@ function nav(id){if(id===S.page){scrollTo({top:0,behavior:'smooth'});return}try{
 addEventListener('hashchange',()=>show(location.hash.slice(1)||'beranda'));
 addEventListener('popstate',()=>show(location.hash.slice(1)||'beranda'));
 
+/* ---------- tema ---------- */
+const THEMES=[['navy','Putih · Navy','#0f1e3d'],['biru','Putih · Biru','#1d4ed8'],['hijau','Putih · Hijau','#166534'],['merah','Merah Putih','#c8102e']];
+let theme='navy';try{theme=localStorage.getItem('pkn11-theme')||'navy'}catch(e){}
+function applyTheme(t,announce){theme=t;if(t==='navy')delete document.documentElement.dataset.accent;else document.documentElement.dataset.accent=t;try{localStorage.setItem('pkn11-theme',t)}catch(e){}
+ $('#tlist').innerHTML=THEMES.map(x=>`<button class="tsw ${x[0]===theme?'on':''}" data-a="theme" data-t="${x[0]}" role="menuitemradio" aria-checked="${x[0]===theme}"><i style="background:${x[2]}">${x[0]===theme?'✓':''}</i>${x[1]}</button>`).join('');
+ const cur=THEMES.find(x=>x[0]===theme);$('#fTheme').textContent='Tema: '+cur[1];if(announce)toast('Tema: '+cur[1])}
+function closeTpop(){$('#tpop').classList.remove('open');$('#btnTheme').setAttribute('aria-expanded','false')}
 /* ---------- event ---------- */
 function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;$('#toasts').appendChild(e);setTimeout(()=>e.remove(),2400)}
 function syncSfx(){$('#btnSfx').classList.toggle('on',S.sfx);$('#icoS').innerHTML=S.sfx?'<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>':'<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/>';$('#fSfx').textContent=S.sfx?'Matikan suara':'Nyalakan suara'}
@@ -964,18 +984,22 @@ const A={
  wipe:()=>openModal('Hapus semua progres?','Topik yang sudah dibaca dan semua jawaban latihan akan dihapus.','all'),
  mno:()=>closeModal(),
  myes:()=>{if(mode==='all'){S.done.clear();S.step.b1=0;S.step.b2=0}S.ans={};S.fin=false;S.qi=0;save();closeModal();renderHome();if(S.page==='latihan')renderQuiz(true);if(S.page==='bab1')renderStep('b1',false);if(S.page==='bab2')renderStep('b2',false);toast('Progres dihapus')},
- totop:()=>scrollTo({top:0,behavior:'smooth'})
+ totop:()=>scrollTo({top:0,behavior:'smooth'}),
+ tpop:()=>{const p=$('#tpop'),o=!p.classList.contains('open');p.classList.toggle('open',o);$('#btnTheme').setAttribute('aria-expanded',String(o));SFX.click()},
+ theme:e=>{applyTheme(e.dataset.t,true);closeTpop();SFX.pop()},
+ tcycle:()=>{const i=THEMES.findIndex(x=>x[0]===theme);applyTheme(THEMES[(i+1)%THEMES.length][0],true);SFX.pop()}
 };
 let mode='all';
 function openModal(t,p,m){mode=m;$('#mT').textContent=t;$('#mP').textContent=p;$('#modal').classList.add('open');SFX.click()}
 function closeModal(){$('#modal').classList.remove('open')}
 function qTop(){if(innerWidth<900){const t=$('#qMain').getBoundingClientRect().top+scrollY-$('#top').offsetHeight-10;if(scrollY>t)scrollTo({top:t,behavior:'smooth'})}}
 document.addEventListener('click',e=>{
+ if(!e.target.closest('.tools'))closeTpop();
  const t=e.target.closest('[data-a]');
  if(t&&A[t.dataset.a]){A[t.dataset.a](t);if(t.tagName!=='A')return}
  const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(!PAGES.includes(id))return;e.preventDefault();nav(id)});
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape')closeModal();
+ if(e.key==='Escape'){closeModal();closeTpop()}
  if(e.target.closest('input'))return;
  if((e.key==='Enter'||e.key===' ')&&e.target.closest('svg [data-a]')){e.preventDefault();const t=e.target.closest('[data-a]');A[t.dataset.a](t);return}
  if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const d=e.key==='ArrowRight'?1:-1;
@@ -991,7 +1015,7 @@ addEventListener('resize',()=>setNav(S.page));
 
 /* ---------- mulai ---------- */
 $('#t-b1').innerHTML=shell('b1');$('#t-b2').innerHTML=shell('b2');
-syncSfx();initHome();renderHome();
+syncSfx();applyTheme(theme,false);initHome();renderHome();
 const start=(location.hash||'').slice(1);
 setTimeout(()=>{$('#intro').classList.add('done');show(PAGES.includes(start)?start:'beranda',true)},1100);
 }
